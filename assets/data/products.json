@@ -1,0 +1,6 @@
+[
+  {"id": "b1", "name": "Canvas Tote Bag", "priceCents": 1899, "category": "Lifestyle"},
+  {"id": "b2", "name": "Desk Organizer", "priceCents": 2450, "category": "Home"},
+  {"id": "b3", "name": "Trail Water Filter", "priceCents": 3999, "category": "Outdoor"},
+  {"id": "b4", "name": "USB-C Travel Hub", "priceCents": 5900, "category": "Computers"}
+]

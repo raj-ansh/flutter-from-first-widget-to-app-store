@@ -1,0 +1,6 @@
+1. main starts
+2. main ends
+3. microtask
+4. then() on a completed future
+5. event-queue task (Future)
+6. delayed task

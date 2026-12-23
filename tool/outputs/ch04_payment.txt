@@ -1,0 +1,5 @@
+4242: Payment received. Reference: TX-1
+0002: Declined: Insufficient funds. Please try another card.
+0069: Declined: Card expired.
+3220: Please confirm the payment at bank.example.
+zero: Something went wrong. You have not been charged.

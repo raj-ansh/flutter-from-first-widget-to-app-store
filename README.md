@@ -1,0 +1,102 @@
+# Flutter: From First Widget to App Store — Companion Code
+
+The complete example code for the book **Flutter: From First Widget to App Store** —
+*A Practical Guide to iOS and Android Development with Dart 3* by Rajkumar Panda.
+
+Every listing in the book comes from this project and is compiled and tested.
+The project is called `fcr_code`. Each chapter's code lives in its own folder.
+
+## Requirements
+
+- Flutter 3.47 or later (the code is verified with Flutter 3.47.6 and Dart 3.13.5)
+- For Android: Android Studio or the Android SDK command-line tools
+- For iOS and macOS: a Mac with Xcode
+
+Check your setup with `flutter doctor` (Chapter 1).
+
+## Getting started
+
+```bash
+git clone https://github.com/raj-ansh/flutter-from-first-widget-to-app-store.git
+cd flutter-from-first-widget-to-app-store
+flutter pub get
+flutter run
+```
+
+The app opens an **example browser** that lists the runnable examples by chapter.
+
+## Project layout
+
+| Folder | Contents |
+|---|---|
+| `lib/chNN/` | The examples of chapter NN |
+| `lib/catalog.dart` | The list of examples shown by the example browser |
+| `bin/` | Command-line Dart programs (Chapters 3–5): `dart run bin/ch03_basics.dart` |
+| `test/` | Unit and widget tests, one file or more per chapter |
+| `tool/api_server.dart` | The local shop server used in Chapter 16 |
+| `tool/screenshots/` | Golden tests that produce the book's screenshots |
+| `protos/` | The gRPC service description from Chapter 16 (not compiled) |
+| `assets/` | Images, data and the Archivo font (SIL Open Font License, see `assets/fonts/OFL-Archivo.txt`) |
+
+## Running the tests
+
+```bash
+flutter analyze
+flutter test
+```
+
+## The local server (Chapter 16)
+
+The networking examples talk to a small server written with `dart:io`:
+
+```bash
+dart run tool/api_server.dart          # http://localhost:8080
+```
+
+- Desktop, web and the iOS Simulator reach it at `localhost`.
+- On an Android emulator or a USB-connected phone, run `adb reverse tcp:8080 tcp:8080` first,
+  or pass `--dart-define=API_URL=http://10.0.2.2:8080`.
+- On a physical iPhone, pass your computer's address on the local network, for example
+  `--dart-define=API_URL=http://192.168.1.20:8080`.
+
+## Chapters
+
+| # | Chapter |
+|---|---|
+| 1 | How Flutter Works and Setting Up Your Machine |
+| 2 | Your Daily Toolkit: CLI, Hot Reload, IDEs and DevTools |
+| 3 | Dart Fundamentals |
+| 4 | Object-Oriented and Modern Dart |
+| 5 | Asynchronous Dart: Futures, Streams and Isolates |
+| 6 | Thinking in Widgets |
+| 7 | Mastering Layout |
+| 8 | Forms and User Input |
+| 9 | Lists, Grids, Scrolling and Page Structure |
+| 10 | Navigation and Routing |
+| 11 | Theming, Material 3 and Adaptive Design |
+| 12 | Gestures, Assets and Custom Painting |
+| 13 | Animations |
+| 14 | State Management Fundamentals |
+| 15 | App Architecture with Provider, Riverpod and Bloc |
+| 16 | Networking and Data Formats |
+| 17 | Local Persistence and Security *(coming soon)* |
+| 18 | Platform Integration and Plugins *(coming soon)* |
+| 19 | Internationalization and Accessibility *(coming soon)* |
+| 20 | Testing Flutter Apps *(coming soon)* |
+| 21 | Debugging and Performance *(coming soon)* |
+| 22 | Building, Releasing and Maintaining Apps *(coming soon)* |
+| 23 | Capstone: SiteCheck, a Field Inspection App *(coming soon)* |
+
+## Reporting a problem
+
+If an example does not work with your Flutter version, please open an issue with the output of
+`flutter --version` and the error message.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The Archivo font is under the
+SIL Open Font License 1.1. The book's text is not part of this repository and remains
+© 2026 Rajkumar Panda.
+
+Flutter, Dart and Android are trademarks of Google LLC. Apple, iOS, macOS, Xcode and
+App Store are trademarks of Apple Inc. This project is not affiliated with Google or Apple.

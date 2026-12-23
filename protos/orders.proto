@@ -1,0 +1,33 @@
+// Chapter 16: the orders service described for gRPC.
+// Not compiled in this project: generating Dart code needs protoc and
+// the protoc_plugin package (see the chapter).
+// #docregion proto
+syntax = "proto3";
+
+package shop.v1;
+
+service Orders {
+  // One request, one response.
+  rpc GetOrder (GetOrderRequest) returns (Order);
+  // One request, a stream of responses: the live feed.
+  rpc WatchOrders (WatchOrdersRequest) returns (stream OrderEvent);
+}
+
+message GetOrderRequest {
+  int64 id = 1;
+}
+
+message WatchOrdersRequest {}
+
+message Order {
+  int64 id = 1;
+  string customer = 2;
+  int64 total_cents = 3;
+  string status = 4;
+}
+
+message OrderEvent {
+  Order order = 1;
+  string kind = 2; // "placed" or "status"
+}
+// #enddocregion proto

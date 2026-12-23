@@ -1,0 +1,15 @@
+countdown: 3
+countdown: 2
+countdown: 1
+countdown: 0
+listen: 10
+listen: 9
+canceled
+[4, 16, 36]
+[a, b, a]
+listener A: hello
+listener A: !disk almost full
+listener B (alerts only): !disk almost full
+value: 1
+handled: FormatException: bad item 2
+value: 3

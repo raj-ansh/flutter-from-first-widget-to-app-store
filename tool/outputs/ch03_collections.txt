@@ -1,0 +1,23 @@
+[mango, apple, banana, cherry]
+mango
+banana
+4
+false
+{sale, new}
+{sale, new, featured}
+{new}
+1.5
+null
+true
+pen: 1.5
+notebook: 3.25
+eraser: 0.75
+[72, 95, 88, 64]
+[77, 100, 63, 93, 69]
+Average: 75.4
+[58, 64, 72, 88, 95]
+true
+true
+[home, orders, admin, reports, billing, help-1, help-2]
+Cannot modify an unmodifiable list
+3

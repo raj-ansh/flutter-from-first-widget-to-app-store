@@ -1,0 +1,7 @@
+Rectangle with area 6.00
+Square! Square with area 4.00
+Circle with area 3.14
+[started]
+false
+[Email must contain @]
+2026-03-01 09:30:00.000

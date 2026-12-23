@@ -1,0 +1,15 @@
+Range: 3.0 to 19.75
+Bengaluru is 27.5 °C
+Bengaluru
+a=2 b=1
+true
+200: Success
+302: Redirect
+404: Not found
+503: Server error
+999: Unexpected status 999
+Welcome, Kiran
+Hello, Tara (age unknown or under 18)
+Invalid user data
+Invalid user data
+Move to (10, 20)

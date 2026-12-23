@@ -1,0 +1,13 @@
+5
+20
+Hello, Meera!
+Welcome, Meera!
+USD 9.50
+INR 1200
+106.20
+ZARA
+AMIT
+LI
+2
+4
+Order #1042 confirmed

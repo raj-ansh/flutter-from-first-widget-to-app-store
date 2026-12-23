@@ -1,0 +1,6 @@
+Remaining: 70.0
+Payment refused: exceeds balance of 70.0
+Audit log written
+Logging bad input "12x": Invalid radix-10 number
+Caller shows "Please enter a whole number"
+Bug found: RangeError (length): Invalid value: Not in inclusive range 0..2: 5

@@ -1,0 +1,11 @@
+then: user-1
+then-chain finished
+await: user-2 has 6 orders
+await caught: must be positive
+parallel result: user-3, 120.5
+parallel is faster: true
+[user-1, user-2, user-3]
+timed out after 100 ms
+42
+later
+failed future: offline

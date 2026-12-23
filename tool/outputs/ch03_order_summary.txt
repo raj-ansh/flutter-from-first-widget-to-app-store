@@ -1,0 +1,12 @@
+3 x Notebook A5           $13.50
+1 x Gel pen (pack)         $6.25
+1 x Laptop sleeve         $29.99
+--------------------------------
+Items: 5
+Subtotal: $49.74
+Discount: -$4.97
+Shipping: $5.00
+Tax: $8.96
+TOTAL: $58.72
+
+Rejected coupon: RangeError (couponPercent): Invalid value: Not in inclusive range 0..50: 80.0

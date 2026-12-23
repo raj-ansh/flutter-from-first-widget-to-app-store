@@ -1,0 +1,188 @@
+// Produces the app screenshots used as figures in the book.
+//
+// Run from the project folder:
+//   flutter test tool/screenshots --update-goldens \
+//     --dart-define=FONTS_DIR=<flutter>/bin/cache/artifacts/material_fonts
+//
+// The images are written to book/assets/screenshots.
+import 'dart:io';
+
+import 'package:fcr_code/ch08/registration_page.dart';
+import 'package:fcr_code/ch09/catalog_page.dart';
+import 'package:fcr_code/ch11/app_theme.dart';
+import 'package:fcr_code/ch11/shop_admin/appearance_page.dart';
+import 'package:fcr_code/ch11/shop_admin/shop_admin_app.dart';
+import 'package:fcr_code/ch12/sales_chart.dart';
+import 'package:fcr_code/ch13/onboarding.dart';
+import 'package:fcr_code/ch14/provider_shop.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const fontsDir = String.fromEnvironment('FONTS_DIR');
+const out = '../../../../assets/screenshots';
+
+Future<void> loadFont(String family, List<String> files) async {
+  final loader = FontLoader(family);
+  for (final file in files) {
+    final bytes = File('$fontsDir/$file').readAsBytesSync();
+    loader.addFont(Future.value(ByteData.sublistView(bytes)));
+  }
+  await loader.load();
+}
+
+/// Phone-sized window: 360 x 760 logical pixels at 2.5x.
+void usePhone(WidgetTester tester, {double height = 760}) {
+  tester.view.physicalSize = Size(900, height * 2.5);
+  tester.view.devicePixelRatio = 2.5;
+  addTearDown(tester.view.reset);
+}
+
+Widget app(Widget home) => MaterialApp(
+  debugShowCheckedModeBanner: false,
+  theme: ThemeData(colorSchemeSeed: const Color(0xFF0B6BCB)),
+  home: home,
+);
+
+void main() {
+  setUpAll(() async {
+    if (fontsDir.isEmpty) throw StateError('Pass --dart-define=FONTS_DIR=...');
+    await loadFont('Roboto', [
+      'roboto-regular.ttf',
+      'roboto-medium.ttf',
+      'roboto-bold.ttf',
+    ]);
+    await loadFont('MaterialIcons', ['materialicons-regular.otf']);
+  });
+
+  testWidgets('ch08 registration form with errors', (tester) async {
+    usePhone(tester, height: 900);
+    await tester.pumpWidget(
+      app(RegistrationPage(today: DateTime(2026, 12, 22))),
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Create account'));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$out/ch08-registration.png'),
+    );
+  });
+
+  testWidgets('ch11 light and dark themes', (tester) async {
+    tester.view.physicalSize = const Size(720 * 2.5, 556 * 2.5);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    Widget themed(String name, ThemeData theme) => Expanded(
+      child: Theme(
+        data: theme,
+        child: Scaffold(
+          appBar: AppBar(title: Text(name)),
+          body: ListView(
+            padding: const EdgeInsets.all(16),
+            children: const [ThemePreview()],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Row(
+          children: [
+            themed('Light theme', AppTheme.light),
+            themed('Dark theme', AppTheme.dark),
+          ],
+        ),
+      ),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$out/ch11-light-dark.png'),
+    );
+  });
+
+  testWidgets('ch11 adaptive shell on a tablet', (tester) async {
+    WidgetsApp.debugAllowBannerOverride = false;
+    addTearDown(() => WidgetsApp.debugAllowBannerOverride = true);
+    tester.view.physicalSize = const Size(860 * 2, 520 * 2);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const ShopAdminApp(initialMode: ThemeMode.light));
+    await tester.tap(find.text('Orders'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mei Lin'));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$out/ch11-adaptive-shell.png'),
+    );
+  });
+
+  testWidgets('ch12 custom painted sales chart', (tester) async {
+    usePhone(tester, height: 470);
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        home: const SalesChartPage(),
+      ),
+    );
+    final chart = find.descendant(
+      of: find.byType(SalesChart),
+      matching: find.byType(CustomPaint),
+    );
+    final rect = tester.getRect(chart);
+    await tester.tapAt(
+      Offset(rect.left + rect.width / 7 * 5.5, rect.bottom - 40),
+    );
+    await tester.pump();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$out/ch12-sales-chart.png'),
+    );
+  });
+
+  testWidgets('ch13 onboarding, second page', (tester) async {
+    usePhone(tester, height: 640);
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        home: OnboardingFlow(onFinished: () {}),
+      ),
+    );
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$out/ch13-onboarding.png'),
+    );
+  });
+
+  testWidgets('ch14 provider shop, cart screen', (tester) async {
+    WidgetsApp.debugAllowBannerOverride = false;
+    addTearDown(() => WidgetsApp.debugAllowBannerOverride = true);
+    usePhone(tester, height: 520);
+    await tester.pumpWidget(
+      ProviderShopApp(
+        createCatalog: () => FakeCatalogRepository(delay: Duration.zero),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final name in [
+      'Wireless Earbuds',
+      'Wireless Earbuds',
+      'Mechanical Keyboard',
+      'Desk Plant (Pothos)',
+    ]) {
+      await tester.tap(find.byTooltip('Add $name to cart'));
+    }
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Cart (4)'));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$out/ch14-cart.png'),
+    );
+  });
+}

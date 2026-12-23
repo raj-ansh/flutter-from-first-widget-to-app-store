@@ -1,0 +1,11 @@
+pending   Pending   cancel=true next=Paid
+paid      Paid      cancel=true next=Shipped
+shipped   Shipped   cancel=false next=Delivered
+delivered Delivered cancel=false next=null
+canceled  Canceled  cancel=false next=null
+false
+3
+Product(p2, Office chair)
+[Product(p1, Desk lamp), Product(p3, Monitor arm)]
+Product(p2, Office chair)
+null
