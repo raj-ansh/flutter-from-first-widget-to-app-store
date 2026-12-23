@@ -57,6 +57,8 @@ import 'ch15/bloc/orders_cubit.dart' as ch15_cubit;
 import 'ch15/mvvm/orders_view.dart' as ch15_mvvm;
 import 'ch15/riverpod/orders_riverpod.dart' as ch15_riverpod;
 import 'ch16/network_demos.dart' as ch16;
+import 'ch17/offline_orders_demo.dart' as ch17_offline;
+import 'ch17/settings_app.dart' as ch17_settings;
 
 /// One runnable example in the companion app.
 class Example {
@@ -392,5 +394,17 @@ final List<Example> examples = [
     title: 'Live orders over WebSocket',
     builder: (_) => const ch16.LiveOrdersDemo(),
     smokeTest: false, // needs: dart run tool/api_server.dart
+  ),
+  Example(
+    chapter: 17,
+    title: 'Saved settings and first-launch onboarding',
+    builder: (_) => const ch17_settings.SettingsDemo(),
+    smokeTest: false, // uses the device's preferences plugin
+  ),
+  Example(
+    chapter: 17,
+    title: 'Orders with an offline cache',
+    builder: (_) => const ch17_offline.OfflineOrdersDemo(),
+    smokeTest: false, // needs SQLite and tool/api_server.dart
   ),
 ];

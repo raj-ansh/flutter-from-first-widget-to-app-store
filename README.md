@@ -79,7 +79,7 @@ dart run tool/api_server.dart          # http://localhost:8080
 | 14 | State Management Fundamentals |
 | 15 | App Architecture with Provider, Riverpod and Bloc |
 | 16 | Networking and Data Formats |
-| 17 | Local Persistence and Security *(coming soon)* |
+| 17 | Local Persistence and Security |
 | 18 | Platform Integration and Plugins *(coming soon)* |
 | 19 | Internationalization and Accessibility *(coming soon)* |
 | 20 | Testing Flutter Apps *(coming soon)* |
