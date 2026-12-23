@@ -59,6 +59,8 @@ import 'ch15/riverpod/orders_riverpod.dart' as ch15_riverpod;
 import 'ch16/network_demos.dart' as ch16;
 import 'ch17/offline_orders_demo.dart' as ch17_offline;
 import 'ch17/settings_app.dart' as ch17_settings;
+import 'ch18/camera_page.dart' as ch18_camera;
+import 'ch18/support_page.dart' as ch18;
 
 /// One runnable example in the companion app.
 class Example {
@@ -406,5 +408,17 @@ final List<Example> examples = [
     title: 'Orders with an offline cache',
     builder: (_) => const ch17_offline.OfflineOrdersDemo(),
     smokeTest: false, // needs SQLite and tool/api_server.dart
+  ),
+  Example(
+    chapter: 18,
+    title: 'Help and support: channels, Pigeon and plugins',
+    builder: (_) => const ch18.SupportDemo(),
+    smokeTest: false, // needs the Kotlin or Swift side
+  ),
+  Example(
+    chapter: 18,
+    title: 'In-app camera viewfinder',
+    builder: (_) => const ch18_camera.CameraCapturePage(),
+    smokeTest: false, // needs a camera
   ),
 ];

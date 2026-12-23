@@ -3,7 +3,10 @@
 The complete example code for the book **Flutter: From First Widget to App Store** —
 *A Practical Guide to iOS and Android Development with Dart 3* by Rajkumar Panda.
 
-Every listing in the book comes from this project and is compiled and tested.
+Every listing in the book comes from this project. The Dart and Kotlin code is
+compiled and tested; the exceptions are the gRPC client in Chapter 16 (shown for
+illustration) and the Swift code in Chapter 18, which follows the Flutter iOS
+template but has not been built on a Mac.
 The project is called `fcr_code`. Each chapter's code lives in its own folder.
 
 ## Requirements
@@ -36,6 +39,9 @@ The app opens an **example browser** that lists the runnable examples by chapter
 | `tool/api_server.dart` | The local shop server used in Chapter 16 |
 | `tool/screenshots/` | Golden tests that produce the book's screenshots |
 | `protos/` | The gRPC service description from Chapter 16 (not compiled) |
+| `pigeons/` | Pigeon input for Chapter 18: `dart run pigeon --input pigeons/device_api.dart` |
+| `android/app/src/main/kotlin/` | Chapter 18's method channel, event channel and Pigeon host API in Kotlin |
+| `ios/Runner/AppDelegate.swift` | The same native code in Swift |
 | `assets/` | Images, data and the Archivo font (SIL Open Font License, see `assets/fonts/OFL-Archivo.txt`) |
 
 ## Running the tests
@@ -80,7 +86,7 @@ dart run tool/api_server.dart          # http://localhost:8080
 | 15 | App Architecture with Provider, Riverpod and Bloc |
 | 16 | Networking and Data Formats |
 | 17 | Local Persistence and Security |
-| 18 | Platform Integration and Plugins *(coming soon)* |
+| 18 | Platform Integration and Plugins |
 | 19 | Internationalization and Accessibility *(coming soon)* |
 | 20 | Testing Flutter Apps *(coming soon)* |
 | 21 | Debugging and Performance *(coming soon)* |

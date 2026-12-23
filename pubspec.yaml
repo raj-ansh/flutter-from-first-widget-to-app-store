@@ -78,6 +78,7 @@ dev_dependencies:
   integration_test:
     sdk: flutter
   shared_preferences_platform_interface: ^2.4.2
+  pigeon: ^31.1.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -94,6 +95,7 @@ flutter:
   assets:
     - assets/images/
     - assets/data/
+    - assets/help/
     - assets/fonts/OFL-Archivo.txt
   fonts:
     - family: Archivo

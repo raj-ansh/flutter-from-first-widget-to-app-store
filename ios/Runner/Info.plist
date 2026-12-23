@@ -26,6 +26,12 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- #docregion privacy -->
+	<key>NSCameraUsageDescription</key>
+	<string>Photograph an item to show support what is wrong with it.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Attach a photo of an item to a support request.</string>
+	<!-- #enddocregion privacy -->
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
