@@ -42,6 +42,7 @@ The app opens an **example browser** that lists the runnable examples by chapter
 | `pigeons/` | Pigeon input for Chapter 18: `dart run pigeon --input pigeons/device_api.dart` |
 | `android/app/src/main/kotlin/` | Chapter 18's method channel, event channel and Pigeon host API in Kotlin |
 | `ios/Runner/AppDelegate.swift` | The same native code in Swift |
+| `lib/l10n/`, `l10n.yaml` | Chapter 19's translations (ARB files in English, Spanish and Arabic) and the code `flutter gen-l10n` generates from them; `flutter pub get` regenerates it |
 | `assets/` | Images, data and the Archivo font (SIL Open Font License, see `assets/fonts/OFL-Archivo.txt`) |
 
 ## Running the tests
@@ -87,7 +88,7 @@ dart run tool/api_server.dart          # http://localhost:8080
 | 16 | Networking and Data Formats |
 | 17 | Local Persistence and Security |
 | 18 | Platform Integration and Plugins |
-| 19 | Internationalization and Accessibility *(coming soon)* |
+| 19 | Internationalization and Accessibility |
 | 20 | Testing Flutter Apps *(coming soon)* |
 | 21 | Debugging and Performance *(coming soon)* |
 | 22 | Building, Releasing and Maintaining Apps *(coming soon)* |

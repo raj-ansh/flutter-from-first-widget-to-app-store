@@ -1,0 +1,14 @@
+{
+  "@@locale": "ar",
+  "cartTitle": "سلة التسوق",
+  "cartItemCount": "{count, plural, zero{السلة فارغة} one{منتج واحد} two{منتجان} few{{count} منتجات} many{{count} منتجًا} other{{count} منتج}}",
+  "cartTotal": "الإجمالي: {total}",
+  "deliveryEstimate": "موعد الوصول: {date}",
+  "orderStatus": "{status, select, open{مفتوح} packed{تم التغليف} shipped{تم الشحن} delivered{تم التسليم} other{غير معروف}}",
+  "quantity": "الكمية: {quantity}",
+  "increaseQuantity": "زيادة كمية {product}",
+  "decreaseQuantity": "تقليل كمية {product}",
+  "checkout": "إتمام الشراء",
+  "language": "اللغة",
+  "systemLanguage": "لغة النظام"
+}

@@ -1,0 +1,14 @@
+{
+  "@@locale": "es",
+  "cartTitle": "Tu carrito",
+  "cartItemCount": "{count, plural, =0{Tu carrito está vacío} =1{1 artículo} other{{count} artículos}}",
+  "cartTotal": "Total: {total}",
+  "deliveryEstimate": "Llega el {date}",
+  "orderStatus": "{status, select, open{Abierto} packed{Empaquetado} shipped{Enviado} delivered{Entregado} other{Desconocido}}",
+  "quantity": "Cantidad: {quantity}",
+  "increaseQuantity": "Aumentar la cantidad de {product}",
+  "decreaseQuantity": "Reducir la cantidad de {product}",
+  "checkout": "Finalizar compra",
+  "language": "Idioma",
+  "systemLanguage": "Idioma del sistema"
+}

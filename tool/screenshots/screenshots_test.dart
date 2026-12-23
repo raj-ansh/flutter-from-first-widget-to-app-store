@@ -15,6 +15,9 @@ import 'package:fcr_code/ch11/shop_admin/shop_admin_app.dart';
 import 'package:fcr_code/ch12/sales_chart.dart';
 import 'package:fcr_code/ch13/onboarding.dart';
 import 'package:fcr_code/ch14/provider_shop.dart';
+import 'package:fcr_code/ch19/cart_summary_page.dart';
+import 'package:fcr_code/ch19/localized_app.dart';
+import 'package:fcr_code/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -53,6 +56,16 @@ void main() {
       'roboto-bold.ttf',
     ]);
     await loadFont('MaterialIcons', ['materialicons-regular.otf']);
+    // Arabic glyphs for Chapter 19 (SIL Open Font License, book/assets/fonts).
+    final arabic = FontLoader('Noto Sans Arabic')
+      ..addFont(
+        Future.value(
+          ByteData.sublistView(
+            File('../../assets/fonts/NotoSansArabic.ttf').readAsBytesSync(),
+          ),
+        ),
+      );
+    await arabic.load();
   });
 
   testWidgets('ch08 registration form with errors', (tester) async {
@@ -183,6 +196,60 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('$out/ch14-cart.png'),
+    );
+  });
+
+  testWidgets('ch19 cart in English and Arabic', (tester) async {
+    WidgetsApp.debugAllowBannerOverride = false;
+    addTearDown(() => WidgetsApp.debugAllowBannerOverride = true);
+    tester.view.physicalSize = const Size(1860, 1500);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final today = DateTime(2026, 12, 27);
+    // The test engine has no system fonts, so Arabic needs a fallback here.
+    // On a phone the system supplies one; LocalizedShopApp needs no change.
+    const fallback = ['Noto Sans Arabic'];
+    final theme = AppTheme.light.copyWith(
+      textTheme: AppTheme.light.textTheme.apply(fontFamilyFallback: fallback),
+      primaryTextTheme: AppTheme.light.primaryTextTheme.apply(
+        fontFamilyFallback: fallback,
+      ),
+    );
+    // The same app as LocalizedShopApp, with the fallback theme.
+    Widget phone(Locale locale) => SizedBox(
+      width: 360,
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
+        theme: theme,
+        home: CartSummaryPage(
+          cart: sampleCart(),
+          onLocaleChanged: (_) {},
+          today: today,
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: const ValueKey('pair'),
+        child: ColoredBox(
+          color: Colors.white,
+          child: Row(
+            textDirection: TextDirection.ltr,
+            children: [
+              phone(const Locale('en')),
+              const SizedBox(width: 24),
+              phone(const Locale('ar')),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byKey(const ValueKey('pair')),
+      matchesGoldenFile('$out/ch19-cart-en-ar.png'),
     );
   });
 }

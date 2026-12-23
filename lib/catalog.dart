@@ -61,6 +61,7 @@ import 'ch17/offline_orders_demo.dart' as ch17_offline;
 import 'ch17/settings_app.dart' as ch17_settings;
 import 'ch18/camera_page.dart' as ch18_camera;
 import 'ch18/support_page.dart' as ch18;
+import 'ch19/localized_app.dart' as ch19;
 
 /// One runnable example in the companion app.
 class Example {
@@ -420,5 +421,10 @@ final List<Example> examples = [
     title: 'In-app camera viewfinder',
     builder: (_) => const ch18_camera.CameraCapturePage(),
     smokeTest: false, // needs a camera
+  ),
+  Example(
+    chapter: 19,
+    title: 'A cart in English, Spanish and Arabic',
+    builder: (_) => const ch19.LocalizedShopDemo(),
   ),
 ];

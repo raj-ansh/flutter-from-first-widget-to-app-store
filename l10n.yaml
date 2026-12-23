@@ -1,0 +1,9 @@
+# Chapter 19: configuration for `flutter gen-l10n`, which also runs on
+# `flutter pub get` because pubspec.yaml sets `generate: true`.
+# #docregion config
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+nullable-getter: false
+untranslated-messages-file: build/untranslated_messages.json
+# #enddocregion config
