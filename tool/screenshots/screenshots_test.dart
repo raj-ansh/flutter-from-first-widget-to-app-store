@@ -17,6 +17,8 @@ import 'package:fcr_code/ch13/onboarding.dart';
 import 'package:fcr_code/ch14/provider_shop.dart';
 import 'package:fcr_code/ch19/cart_summary_page.dart';
 import 'package:fcr_code/ch19/localized_app.dart';
+import 'package:fcr_code/ch20/checkout_service.dart';
+import 'package:fcr_code/ch20/receipt_card.dart';
 import 'package:fcr_code/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -250,6 +252,57 @@ void main() {
     await expectLater(
       find.byKey(const ValueKey('pair')),
       matchesGoldenFile('$out/ch19-cart-en-ar.png'),
+    );
+  });
+
+  testWidgets('ch20 golden file next to real fonts', (tester) async {
+    WidgetsApp.debugAllowBannerOverride = false;
+    addTearDown(() => WidgetsApp.debugAllowBannerOverride = true);
+    tester.view.physicalSize = const Size(1800, 950);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    // The image committed by test/goldens/receipt_card_test.dart.
+    final golden = MemoryImage(
+      File('test/goldens/receipt_card_light.png').readAsBytesSync(),
+    );
+    final receipt = Receipt(
+      reference: 'TX-1',
+      amountCents: 25749,
+      itemCount: 4,
+      paidAt: DateTime(2026, 12, 23, 14, 30),
+    );
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: const ValueKey('pair'),
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Image(
+                    image: golden,
+                    width: 320,
+                    filterQuality: FilterQuality.none,
+                  ),
+                  const SizedBox(width: 48),
+                  SizedBox(width: 320, child: ReceiptCard(receipt: receipt)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.runAsync(
+      () => precacheImage(golden, tester.element(find.byType(Image))),
+    );
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byKey(const ValueKey('pair')),
+      matchesGoldenFile('$out/ch20-golden-vs-fonts.png'),
     );
   });
 }

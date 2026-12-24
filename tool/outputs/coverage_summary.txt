@@ -1,0 +1,4 @@
+ 81.1%  lib/ch20/checkout_page.dart
+ 91.7%  lib/ch20/checkout_service.dart
+100.0%  lib/ch20/receipt_card.dart
+ 88.5%  total (92 of 104)

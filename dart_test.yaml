@@ -1,0 +1,6 @@
+# Test settings for `flutter test`.
+tags:
+  # Golden (screenshot comparison) tests, Chapter 20. Skip them where
+  # the images were not made, for example on another operating system:
+  #   flutter test --exclude-tags golden
+  golden:

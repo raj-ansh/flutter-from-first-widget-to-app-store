@@ -62,6 +62,7 @@ import 'ch17/settings_app.dart' as ch17_settings;
 import 'ch18/camera_page.dart' as ch18_camera;
 import 'ch18/support_page.dart' as ch18;
 import 'ch19/localized_app.dart' as ch19;
+import 'ch20/checkout_page.dart' as ch20;
 
 /// One runnable example in the companion app.
 class Example {
@@ -426,5 +427,10 @@ final List<Example> examples = [
     chapter: 19,
     title: 'A cart in English, Spanish and Arabic',
     builder: (_) => const ch19.LocalizedShopDemo(),
+  ),
+  Example(
+    chapter: 20,
+    title: 'Checkout with a fake payment provider',
+    builder: (_) => const ch20.CheckoutDemo(),
   ),
 ];

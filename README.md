@@ -36,6 +36,9 @@ The app opens an **example browser** that lists the runnable examples by chapter
 | `lib/catalog.dart` | The list of examples shown by the example browser |
 | `bin/` | Command-line Dart programs (Chapters 3–5): `dart run bin/ch03_basics.dart` |
 | `test/` | Unit and widget tests, one file or more per chapter |
+| `test/goldens/` | Golden tests with their approved images (Chapter 20) |
+| `integration_test/` | Integration tests that run the app on a device or emulator (Chapter 20) |
+| `tool/coverage_summary.dart` | Prints line coverage per file after `flutter test --coverage` |
 | `tool/api_server.dart` | The local shop server used in Chapter 16 |
 | `tool/screenshots/` | Golden tests that produce the book's screenshots |
 | `protos/` | The gRPC service description from Chapter 16 (not compiled) |
@@ -49,7 +52,19 @@ The app opens an **example browser** that lists the runnable examples by chapter
 
 ```bash
 flutter analyze
-flutter test
+flutter test                          # unit, widget and golden tests
+flutter test --exclude-tags golden    # on systems where the goldens were not made
+```
+
+The golden images in `test/goldens` were made on Windows. If they fail on another
+system only by a few pixels, exclude the `golden` tag or regenerate them with
+`flutter test --update-goldens test/goldens` and review the images.
+
+Integration tests need a device, emulator or simulator:
+
+```bash
+flutter test integration_test/checkout_journey_test.dart -d <device-id>
+flutter test integration_test/native_code_test.dart -d <device-id>
 ```
 
 ## The local server (Chapter 16)
@@ -89,7 +104,7 @@ dart run tool/api_server.dart          # http://localhost:8080
 | 17 | Local Persistence and Security |
 | 18 | Platform Integration and Plugins |
 | 19 | Internationalization and Accessibility |
-| 20 | Testing Flutter Apps *(coming soon)* |
+| 20 | Testing Flutter Apps |
 | 21 | Debugging and Performance *(coming soon)* |
 | 22 | Building, Releasing and Maintaining Apps *(coming soon)* |
 | 23 | Capstone: SiteCheck, a Field Inspection App *(coming soon)* |
