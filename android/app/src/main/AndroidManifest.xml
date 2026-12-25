@@ -1,8 +1,22 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- #docregion internet -->
     <!-- Release builds need this to reach any server (Chapter 16). -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- #enddocregion internet -->
+    <!-- #docregion remove -->
+    <!-- Chapter 22: the camera plugin asks for the microphone, for video.
+         This app only takes photos, so the permission is removed. -->
+    <uses-permission
+        android:name="android.permission.RECORD_AUDIO"
+        tools:node="remove"/>
+    <!-- The plugin's WRITE_EXTERNAL_STORAGE ends at Android 9 (API 28);
+         without this line the merger adds READ_EXTERNAL_STORAGE for
+         every Android version. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28"/>
+    <!-- #enddocregion remove -->
     <application
         android:label="fcr_code"
         android:name="${applicationName}"

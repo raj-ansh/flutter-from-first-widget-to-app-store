@@ -1,0 +1,7 @@
+android.permission.ACCESS_NETWORK_STATE
+android.permission.CAMERA
+android.permission.INTERNET
+android.permission.READ_EXTERNAL_STORAGE
+android.permission.WAKE_LOCK
+android.permission.WRITE_EXTERNAL_STORAGE
+com.rajkumarpanda.fcr.fcr_code.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

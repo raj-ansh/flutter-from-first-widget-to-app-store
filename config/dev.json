@@ -1,0 +1,5 @@
+{
+  "APP_ENV": "dev",
+  "API_URL": "http://localhost:8080",
+  "DEBUG_TOOLS": true
+}

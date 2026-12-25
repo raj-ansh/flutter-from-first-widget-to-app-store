@@ -42,6 +42,10 @@ The app opens an **example browser** that lists the runnable examples by chapter
 | `test_driver/perf_driver.dart` | Saves the frame timings of `integration_test/scroll_performance_test.dart` (Chapter 21) |
 | `tool/coverage_summary.dart` | Prints line coverage per file after `flutter test --coverage` |
 | `tool/perf_summary.dart` | Prints the frame timings that `perf_driver.dart` saved |
+| `tool/check_permissions.dart` | Fails when a merged Android manifest asks for a permission that is not approved (Chapter 22) |
+| `config/` | Settings for each environment, used with `--dart-define-from-file` (Chapter 22) |
+| `assets/icon/` | The app icon; `dart run flutter_launcher_icons` generates the platform icons from it |
+| `.github/` | The GitHub Actions workflow and Dependabot settings (Chapter 22) |
 | `tool/api_server.dart` | The local shop server used in Chapter 16 |
 | `tool/screenshots/` | Golden tests that produce the book's screenshots |
 | `protos/` | The gRPC service description from Chapter 16 (not compiled) |
@@ -78,6 +82,19 @@ flutter drive --profile --driver=test_driver/perf_driver.dart \
   --target=integration_test/scroll_performance_test.dart -d <device-id>
 dart run tool/perf_summary.dart
 ```
+
+## Release builds (Chapter 22)
+
+```bash
+flutter build appbundle --dart-define-from-file=config/prod.json \
+  --obfuscate --split-debug-info=build/symbols
+```
+
+Release builds are signed with the key described in `android/key.properties` (never
+committed). Without that file they are signed with the debug key: they install and run,
+but Google Play rejects them. Chapter 22 shows how to create an upload key. The workflow
+in `.github/workflows/ci.yml` runs the analyzer, the tests, the golden tests on Windows,
+a release build and the integration tests on an Android emulator for every push.
 
 ## The local server (Chapter 16)
 
@@ -118,7 +135,7 @@ dart run tool/api_server.dart          # http://localhost:8080
 | 19 | Internationalization and Accessibility |
 | 20 | Testing Flutter Apps |
 | 21 | Debugging and Performance |
-| 22 | Building, Releasing and Maintaining Apps *(coming soon)* |
+| 22 | Building, Releasing and Maintaining Apps |
 | 23 | Capstone: SiteCheck, a Field Inspection App *(coming soon)* |
 
 ## Reporting a problem

@@ -64,6 +64,7 @@ import 'ch18/support_page.dart' as ch18;
 import 'ch19/localized_app.dart' as ch19;
 import 'ch20/checkout_page.dart' as ch20;
 import 'ch21/order_history.dart' as ch21;
+import 'ch22/build_info_page.dart' as ch22;
 
 /// One runnable example in the companion app.
 class Example {
@@ -438,5 +439,10 @@ final List<Example> examples = [
     chapter: 21,
     title: 'Order history: slow and fast list',
     builder: (_) => const ch21.OrderHistoryDemo(),
+  ),
+  Example(
+    chapter: 22,
+    title: 'Build information: version and environment',
+    builder: (_) => const ch22.BuildInfoPage(),
   ),
 ];
