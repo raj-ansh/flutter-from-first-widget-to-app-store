@@ -63,6 +63,7 @@ import 'ch18/camera_page.dart' as ch18_camera;
 import 'ch18/support_page.dart' as ch18;
 import 'ch19/localized_app.dart' as ch19;
 import 'ch20/checkout_page.dart' as ch20;
+import 'ch21/order_history.dart' as ch21;
 
 /// One runnable example in the companion app.
 class Example {
@@ -432,5 +433,10 @@ final List<Example> examples = [
     chapter: 20,
     title: 'Checkout with a fake payment provider',
     builder: (_) => const ch20.CheckoutDemo(),
+  ),
+  Example(
+    chapter: 21,
+    title: 'Order history: slow and fast list',
+    builder: (_) => const ch21.OrderHistoryDemo(),
   ),
 ];

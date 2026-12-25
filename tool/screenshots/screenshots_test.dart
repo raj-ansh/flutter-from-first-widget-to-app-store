@@ -6,6 +6,7 @@
 //
 // The images are written to book/assets/screenshots.
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:fcr_code/ch08/registration_page.dart';
 import 'package:fcr_code/ch09/catalog_page.dart';
@@ -19,8 +20,10 @@ import 'package:fcr_code/ch19/cart_summary_page.dart';
 import 'package:fcr_code/ch19/localized_app.dart';
 import 'package:fcr_code/ch20/checkout_service.dart';
 import 'package:fcr_code/ch20/receipt_card.dart';
+import 'package:fcr_code/ch21/error_reporting.dart';
 import 'package:fcr_code/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -303,6 +306,86 @@ void main() {
     await expectLater(
       find.byKey(const ValueKey('pair')),
       matchesGoldenFile('$out/ch20-golden-vs-fonts.png'),
+    );
+  });
+
+  testWidgets('ch21 error widget in debug and release', (tester) async {
+    WidgetsApp.debugAllowBannerOverride = false;
+    addTearDown(() => WidgetsApp.debugAllowBannerOverride = true);
+    tester.view.physicalSize = const Size(1800, 760);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+
+    Widget tile(String name, String price) =>
+        ListTile(title: Text(name), trailing: Text(price));
+    Widget panel(String title, Widget broken) => Expanded(
+      child: Card.outlined(
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ListTile(
+              title: Text(
+                title,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+            const Divider(height: 1),
+            tile('Mug', '\$12.00'),
+            SizedBox(height: 92, child: broken),
+            tile('Notebook', '\$4.50'),
+          ],
+        ),
+      ),
+    );
+    final product = <String, String?>{'name': 'Tea'};
+    // The red box asks for "monospace", which tests do not have.
+    final mono = FontLoader('JetBrains Mono')
+      ..addFont(
+        Future.value(
+          ByteData.sublistView(
+            File('../../assets/fonts/JetBrainsMono.ttf').readAsBytesSync(),
+          ),
+        ),
+      );
+    await mono.load();
+    final savedStyle = RenderErrorBox.textStyle;
+    RenderErrorBox.textStyle = ui.TextStyle(
+      color: const Color(0xFFFFFF66),
+      fontFamily: 'JetBrains Mono',
+      fontSize: 12,
+      fontWeight: FontWeight.bold,
+    );
+    addTearDown(() => RenderErrorBox.textStyle = savedStyle);
+
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: const ValueKey('pair'),
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  panel(
+                    'Debug build',
+                    Builder(builder: (_) => tile('Tea', product['price']!)),
+                  ),
+                  const SizedBox(width: 12),
+                  panel('Release build', const FriendlyErrorBox()),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isA<TypeError>());
+    await expectLater(
+      find.byKey(const ValueKey('pair')),
+      matchesGoldenFile('$out/ch21-error-widget.png'),
     );
   });
 }

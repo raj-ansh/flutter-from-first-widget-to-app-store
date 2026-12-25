@@ -38,7 +38,10 @@ The app opens an **example browser** that lists the runnable examples by chapter
 | `test/` | Unit and widget tests, one file or more per chapter |
 | `test/goldens/` | Golden tests with their approved images (Chapter 20) |
 | `integration_test/` | Integration tests that run the app on a device or emulator (Chapter 20) |
+| `test/leaks/` | Widget tests with leak tracking turned on (Chapter 21) |
+| `test_driver/perf_driver.dart` | Saves the frame timings of `integration_test/scroll_performance_test.dart` (Chapter 21) |
 | `tool/coverage_summary.dart` | Prints line coverage per file after `flutter test --coverage` |
+| `tool/perf_summary.dart` | Prints the frame timings that `perf_driver.dart` saved |
 | `tool/api_server.dart` | The local shop server used in Chapter 16 |
 | `tool/screenshots/` | Golden tests that produce the book's screenshots |
 | `protos/` | The gRPC service description from Chapter 16 (not compiled) |
@@ -65,6 +68,15 @@ Integration tests need a device, emulator or simulator:
 ```bash
 flutter test integration_test/checkout_journey_test.dart -d <device-id>
 flutter test integration_test/native_code_test.dart -d <device-id>
+```
+
+Performance tests run with `flutter drive`, in profile mode on a physical device. The driver
+writes the timelines and summaries to `build/`:
+
+```bash
+flutter drive --profile --driver=test_driver/perf_driver.dart \
+  --target=integration_test/scroll_performance_test.dart -d <device-id>
+dart run tool/perf_summary.dart
 ```
 
 ## The local server (Chapter 16)
@@ -105,7 +117,7 @@ dart run tool/api_server.dart          # http://localhost:8080
 | 18 | Platform Integration and Plugins |
 | 19 | Internationalization and Accessibility |
 | 20 | Testing Flutter Apps |
-| 21 | Debugging and Performance *(coming soon)* |
+| 21 | Debugging and Performance |
 | 22 | Building, Releasing and Maintaining Apps *(coming soon)* |
 | 23 | Capstone: SiteCheck, a Field Inspection App *(coming soon)* |
 

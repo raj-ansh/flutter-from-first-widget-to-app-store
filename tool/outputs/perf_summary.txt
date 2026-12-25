@@ -1,0 +1,4 @@
+timeline       frames  avg build  worst build  missed
+scrolling          34     7.0 ms      20.6 ms       3
+typing_fast        12     4.6 ms      12.5 ms       0
+typing_slow        18  1491.0 ms   15042.0 ms       7
