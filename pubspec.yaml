@@ -117,6 +117,7 @@ flutter:
     - assets/images/
     - assets/data/
     - assets/help/
+    - assets/solutions/ # Appendix E, Exercise 12.1
     - assets/fonts/OFL-Archivo.txt
   fonts:
     - family: Archivo
