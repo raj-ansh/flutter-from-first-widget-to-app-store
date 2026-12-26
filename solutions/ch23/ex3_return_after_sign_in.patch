@@ -1,0 +1,186 @@
+diff --git a/lib/ch23/ui/router.dart b/lib/ch23/ui/router.dart
+index 3a8cec2..f3108ae 100644
+--- a/lib/ch23/ui/router.dart
++++ b/lib/ch23/ui/router.dart
+@@ -9,31 +9,67 @@ import 'sign_in_screen.dart';
+ /// Every screen except sign-in needs a signed-in inspector. The redirect
+ /// runs again whenever [auth] changes, so signing in, signing out and
+ /// an expired session all move to the right screen by themselves.
+-GoRouter createSiteCheckRouter(AuthController auth) => GoRouter(
+-  initialLocation: '/inspections',
+-  refreshListenable: auth,
+-  redirect: (context, state) {
+-    final onSignIn = state.matchedLocation == '/sign-in';
+-    if (!auth.signedIn) return onSignIn ? null : '/sign-in';
+-    if (onSignIn) return '/inspections';
+-    return null; // stay
+-  },
+-  routes: [
+-    GoRoute(
+-      path: '/sign-in',
+-      builder: (context, state) => const SignInScreen(),
+-    ),
+-    GoRoute(
+-      path: '/inspections',
+-      builder: (context, state) => const InspectionsScreen(),
+-      routes: [
+-        GoRoute(
+-          path: ':id',
+-          builder: (context, state) =>
+-              ChecklistScreen(id: state.pathParameters['id']!),
+-        ),
+-      ],
+-    ),
+-  ],
+-);
++/// Sign-in remembers where the inspector was, in `from`, and returns
++/// there afterwards.
++GoRouter createSiteCheckRouter(AuthController auth) {
++  late final GoRouter router;
++  return router = GoRouter(
++    initialLocation: '/inspections',
++    refreshListenable: auth,
++    redirect: (context, state) {
++      final onSignIn = state.matchedLocation == '/sign-in';
++      if (!auth.signedIn) {
++        if (onSignIn) return null;
++        return Uri(
++          path: '/sign-in',
++          queryParameters: {'from': _currentPage(router, state)},
++        ).toString();
++      }
++      if (onSignIn) return safeReturnPath(state.uri.queryParameters['from']);
++      return null; // stay
++    },
++    routes: [
++      GoRoute(
++        path: '/sign-in',
++        builder: (context, state) => const SignInScreen(),
++      ),
++      GoRoute(
++        path: '/inspections',
++        builder: (context, state) => const InspectionsScreen(),
++        routes: [
++          GoRoute(
++            path: ':id',
++            builder: (context, state) =>
++                ChecklistScreen(id: state.pathParameters['id']!),
++          ),
++        ],
++      ),
++    ],
++  );
++}
+ // #enddocregion router
++
++/// The page the inspector is on. After `context.push`, the redirect
++/// runs for the page underneath, the location the URL shows, while
++/// [GoRouter.state] is the page last opened with go or push.
++String _currentPage(GoRouter router, GoRouterState state) {
++  if (router.routerDelegate.currentConfiguration.isEmpty) {
++    return state.uri.toString(); // the app is starting
++  }
++  final top = router.state.uri;
++  // On sign-in, a link was opened: go where it leads.
++  return top.path == '/sign-in' ? state.uri.toString() : top.toString();
++}
++
++/// Where to go after signing in. Anyone can put a link with `from` in
++/// front of an inspector, so only the app's own inspection pages are
++/// accepted: no other screens and no other sites.
++String safeReturnPath(String? from) {
++  final uri = from == null ? null : Uri.tryParse(from);
++  final ok =
++      uri != null &&
++      !uri.hasScheme &&
++      !uri.hasAuthority &&
++      (uri.path == '/inspections' || uri.path.startsWith('/inspections/'));
++  return ok ? from! : '/inspections';
++}
+diff --git a/test/ch23_sitecheck_test.dart b/test/ch23_sitecheck_test.dart
+index b3d48ea..62c8a02 100644
+--- a/test/ch23_sitecheck_test.dart
++++ b/test/ch23_sitecheck_test.dart
+@@ -7,6 +7,7 @@ import 'package:fcr_code/ch16/api_client.dart';
+ import 'package:fcr_code/ch16/api_exception.dart';
+ import 'package:fcr_code/ch17/json_file_store.dart';
+ import 'package:fcr_code/ch17/token_store.dart';
++import 'package:fcr_code/ch23/data/auth_controller.dart';
+ import 'package:fcr_code/ch23/data/fake_api.dart';
+ import 'package:fcr_code/ch23/data/inspection_repository.dart';
+ import 'package:fcr_code/ch23/data/inspection_store.dart';
+@@ -14,11 +15,16 @@ import 'package:fcr_code/ch23/data/sample_data.dart';
+ import 'package:fcr_code/ch23/data/sitecheck_api.dart';
+ import 'package:fcr_code/ch23/domain/inspection.dart';
+ import 'package:fcr_code/ch23/sitecheck_app.dart';
++import 'package:fcr_code/ch23/ui/checklist_screen.dart';
++import 'package:fcr_code/ch23/ui/router.dart';
++import 'package:fcr_code/ch23/ui/sign_in_screen.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+ import 'package:flutter_test/flutter_test.dart';
++import 'package:go_router/go_router.dart';
+ import 'package:http/http.dart' as http;
+ import 'package:http/testing.dart';
++import 'package:provider/provider.dart';
+ 
+ /// A JsonFileStore in memory: widget tests run in fake time, where real
+ /// file operations never finish.
+@@ -428,6 +434,57 @@ void main() {
+       final context = tester.element(find.text('Riverside Warehouse'));
+       expect(Directionality.of(context), TextDirection.rtl);
+     });
++
++    Uri location(GoRouter router) => router.state.uri;
++
++    testWidgets('after an expired session, sign-in returns to the page', (
++      tester,
++    ) async {
++      await tester.pumpWidget(app(signedIn: true));
++      await tester.pumpAndSettle();
++      await tester.tap(find.text('Northgate Primary School'));
++      await tester.pumpAndSettle();
++      final context = tester.element(find.byType(ChecklistScreen));
++      final router = GoRouter.of(context);
++
++      await context.read<AuthController>().sessionExpired();
++      await tester.pumpAndSettle();
++      expect(location(router).path, '/sign-in');
++      expect(location(router).queryParameters, {
++        'from': '/inspections/INS-1043',
++      });
++
++      await signIn(tester, FakeSiteCheckApi.password);
++      expect(location(router).toString(), '/inspections/INS-1043');
++      expect(find.byType(ChecklistScreen), findsOneWidget);
++    });
++
++    testWidgets('sign-in ignores a from that leads elsewhere', (tester) async {
++      await tester.pumpWidget(app());
++      await tester.pumpAndSettle();
++      final router = GoRouter.of(tester.element(find.byType(SignInScreen)));
++      router.go('/sign-in?from=https%3A%2F%2Fevil.example%2Finspections');
++      await tester.pumpAndSettle();
++
++      await signIn(tester, FakeSiteCheckApi.password);
++      expect(location(router).toString(), '/inspections');
++      expect(find.text('Riverside Warehouse'), findsOneWidget);
++    });
++  });
++
++  test('sign-in returns only to inspection pages', () {
++    expect(safeReturnPath('/inspections/INS-1043'), '/inspections/INS-1043');
++    expect(safeReturnPath('/inspections'), '/inspections');
++    for (final from in [
++      null,
++      '',
++      '/sign-in',
++      '/inspections-old',
++      'https://evil.example/inspections/INS-1043',
++      '//evil.example/inspections/INS-1043',
++    ]) {
++      expect(safeReturnPath(from), '/inspections', reason: from);
++    }
+   });
+ 
+   test('every SiteCheck language has every message', () {

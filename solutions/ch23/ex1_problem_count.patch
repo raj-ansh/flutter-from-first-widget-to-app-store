@@ -1,0 +1,208 @@
+diff --git a/lib/ch23/l10n/sitecheck_ar.arb b/lib/ch23/l10n/sitecheck_ar.arb
+index c9c74b5..8711520 100644
+--- a/lib/ch23/l10n/sitecheck_ar.arb
++++ b/lib/ch23/l10n/sitecheck_ar.arb
+@@ -15,6 +15,7 @@
+   "sendNow": "أرسل الآن",
+   "due": "موعده {date}",
+   "progress": "تمت الإجابة عن {answered} من {total}",
++  "problems": "{count, plural, =1{مشكلة واحدة} =2{مشكلتان} few{{count} مشكلات} many{{count} مشكلةً} other{{count} مشكلة}}",
+   "status": "{status, select, assigned{لم يبدأ} inProgress{قيد التنفيذ} waiting{بانتظار الإرسال} submitted{أُرسل} other{غير معروف}}",
+   "pass": "مطابق",
+   "fail": "غير مطابق",
+diff --git a/lib/ch23/l10n/sitecheck_en.arb b/lib/ch23/l10n/sitecheck_en.arb
+index 16650b6..c507562 100644
+--- a/lib/ch23/l10n/sitecheck_en.arb
++++ b/lib/ch23/l10n/sitecheck_en.arb
+@@ -25,6 +25,11 @@
+   "@progress": {
+     "placeholders": {"answered": {"type": "int"}, "total": {"type": "int"}}
+   },
++  "problems": "{count, plural, =1{1 problem} other{{count} problems}}",
++  "@problems": {
++    "description": "How many checklist items failed, for example '2 problems'.",
++    "placeholders": {"count": {"type": "int"}}
++  },
+   "status": "{status, select, assigned{Not started} inProgress{In progress} waiting{Waiting to send} submitted{Submitted} other{Unknown}}",
+   "@status": {
+     "description": "The name of an InspectionStatus value.",
+diff --git a/lib/ch23/l10n/sitecheck_es.arb b/lib/ch23/l10n/sitecheck_es.arb
+index 1459290..e53bda9 100644
+--- a/lib/ch23/l10n/sitecheck_es.arb
++++ b/lib/ch23/l10n/sitecheck_es.arb
+@@ -15,6 +15,7 @@
+   "sendNow": "Enviar ahora",
+   "due": "Vence el {date}",
+   "progress": "{answered} de {total} respondidas",
++  "problems": "{count, plural, =1{1 problema} other{{count} problemas}}",
+   "status": "{status, select, assigned{Sin empezar} inProgress{En curso} waiting{Pendiente de envío} submitted{Enviada} other{Desconocido}}",
+   "pass": "Cumple",
+   "fail": "No cumple",
+diff --git a/lib/ch23/l10n/sitecheck_localizations.dart b/lib/ch23/l10n/sitecheck_localizations.dart
+index 6b496e6..16d9520 100644
+--- a/lib/ch23/l10n/sitecheck_localizations.dart
++++ b/lib/ch23/l10n/sitecheck_localizations.dart
+@@ -193,6 +193,12 @@ abstract class SiteCheckLocalizations {
+   /// **'{answered} of {total} answered'**
+   String progress(int answered, int total);
+ 
++  /// How many checklist items failed, for example '2 problems'.
++  ///
++  /// In en, this message translates to:
++  /// **'{count, plural, =1{1 problem} other{{count} problems}}'**
++  String problems(int count);
++
+   /// The name of an InspectionStatus value.
+   ///
+   /// In en, this message translates to:
+diff --git a/lib/ch23/l10n/sitecheck_localizations_ar.dart b/lib/ch23/l10n/sitecheck_localizations_ar.dart
+index fa8740b..d0d0197 100644
+--- a/lib/ch23/l10n/sitecheck_localizations_ar.dart
++++ b/lib/ch23/l10n/sitecheck_localizations_ar.dart
+@@ -73,6 +73,20 @@ class SiteCheckLocalizationsAr extends SiteCheckLocalizations {
+     return 'تمت الإجابة عن $answered من $total';
+   }
+ 
++  @override
++  String problems(int count) {
++    String _temp0 = intl.Intl.pluralLogic(
++      count,
++      locale: localeName,
++      other: '$count مشكلة',
++      many: '$count مشكلةً',
++      few: '$count مشكلات',
++      two: 'مشكلتان',
++      one: 'مشكلة واحدة',
++    );
++    return '$_temp0';
++  }
++
+   @override
+   String status(String status) {
+     String _temp0 = intl.Intl.selectLogic(status, {
+diff --git a/lib/ch23/l10n/sitecheck_localizations_en.dart b/lib/ch23/l10n/sitecheck_localizations_en.dart
+index 7c913e5..92508bf 100644
+--- a/lib/ch23/l10n/sitecheck_localizations_en.dart
++++ b/lib/ch23/l10n/sitecheck_localizations_en.dart
+@@ -69,6 +69,17 @@ class SiteCheckLocalizationsEn extends SiteCheckLocalizations {
+     return '$answered of $total answered';
+   }
+ 
++  @override
++  String problems(int count) {
++    String _temp0 = intl.Intl.pluralLogic(
++      count,
++      locale: localeName,
++      other: '$count problems',
++      one: '1 problem',
++    );
++    return '$_temp0';
++  }
++
+   @override
+   String status(String status) {
+     String _temp0 = intl.Intl.selectLogic(status, {
+diff --git a/lib/ch23/l10n/sitecheck_localizations_es.dart b/lib/ch23/l10n/sitecheck_localizations_es.dart
+index b79ac3c..5c2a492 100644
+--- a/lib/ch23/l10n/sitecheck_localizations_es.dart
++++ b/lib/ch23/l10n/sitecheck_localizations_es.dart
+@@ -70,6 +70,17 @@ class SiteCheckLocalizationsEs extends SiteCheckLocalizations {
+     return '$answered de $total respondidas';
+   }
+ 
++  @override
++  String problems(int count) {
++    String _temp0 = intl.Intl.pluralLogic(
++      count,
++      locale: localeName,
++      other: '$count problemas',
++      one: '1 problema',
++    );
++    return '$_temp0';
++  }
++
+   @override
+   String status(String status) {
+     String _temp0 = intl.Intl.selectLogic(status, {
+diff --git a/lib/ch23/ui/inspections_screen.dart b/lib/ch23/ui/inspections_screen.dart
+index 12be3e5..8a44d97 100644
+--- a/lib/ch23/ui/inspections_screen.dart
++++ b/lib/ch23/ui/inspections_screen.dart
+@@ -163,9 +163,22 @@ class InspectionCard extends StatelessWidget {
+                 semanticsLabel: t.progress(i.answeredCount, i.items.length),
+               ),
+               const SizedBox(height: 4),
+-              Text(
+-                t.progress(i.answeredCount, i.items.length),
+-                style: theme.textTheme.bodySmall,
++              Row(
++                children: [
++                  Expanded(
++                    child: Text(
++                      t.progress(i.answeredCount, i.items.length),
++                      style: theme.textTheme.bodySmall,
++                    ),
++                  ),
++                  if (i.failedCount > 0)
++                    Text(
++                      t.problems(i.failedCount),
++                      style: theme.textTheme.bodySmall?.copyWith(
++                        color: theme.colorScheme.error,
++                      ),
++                    ),
++                ],
+               ),
+             ],
+           ),
+diff --git a/test/ch23_sitecheck_test.dart b/test/ch23_sitecheck_test.dart
+index b3d48ea..079e254 100644
+--- a/test/ch23_sitecheck_test.dart
++++ b/test/ch23_sitecheck_test.dart
+@@ -13,6 +13,7 @@ import 'package:fcr_code/ch23/data/inspection_store.dart';
+ import 'package:fcr_code/ch23/data/sample_data.dart';
+ import 'package:fcr_code/ch23/data/sitecheck_api.dart';
+ import 'package:fcr_code/ch23/domain/inspection.dart';
++import 'package:fcr_code/ch23/l10n/sitecheck_localizations.dart';
+ import 'package:fcr_code/ch23/sitecheck_app.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+@@ -428,6 +429,39 @@ void main() {
+       final context = tester.element(find.text('Riverside Warehouse'));
+       expect(Directionality.of(context), TextDirection.rtl);
+     });
++
++    testWidgets('each card counts the failed items', (tester) async {
++      final failed = sampleInspections().first
++          .answer('exits', result: ItemResult.fail)
++          .answer('wiring', result: ItemResult.fail);
++      await InspectionStore(file)
++          .write((inspections: [failed], outbox: <String>{}));
++      await tester.pumpWidget(app(signedIn: true));
++      await tester.pumpAndSettle();
++
++      expect(find.text('2 problems'), findsOneWidget);
++      // The other inspections have no failed items, and no count.
++      expect(find.textContaining('problem'), findsOneWidget);
++    });
++  });
++
++  test('the problem count has plural forms in every language', () {
++    String problems(String code, int count) =>
++        lookupSiteCheckLocalizations(Locale(code)).problems(count);
++
++    expect([problems('en', 1), problems('en', 2)], ['1 problem', '2 problems']);
++    expect(
++      [problems('es', 1), problems('es', 3)],
++      ['1 problema', '3 problemas'],
++    );
++    // Arabic has a form for one, two, a few (3 to 10), many (11 to 99)
++    // and other numbers.
++    expect(
++      [
++        for (final n in [1, 2, 3, 11, 100]) problems('ar', n),
++      ],
++      ['مشكلة واحدة', 'مشكلتان', '3 مشكلات', '11 مشكلةً', '100 مشكلة'],
++    );
+   });
+ 
+   test('every SiteCheck language has every message', () {

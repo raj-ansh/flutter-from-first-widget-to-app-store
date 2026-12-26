@@ -96,7 +96,8 @@ Release builds are signed with the key described in `android/key.properties` (ne
 committed). Without that file they are signed with the debug key: they install and run,
 but Google Play rejects them. Chapter 22 shows how to create an upload key. The workflow
 in `.github/workflows/ci.yml` runs the analyzer, the tests, the golden tests on Windows,
-a release build and the integration tests on an Android emulator for every push.
+a release build and the integration tests on an Android emulator for every push, and checks
+that the patches for Chapter 23's exercises still apply.
 
 ## The local server (Chapter 16)
 
@@ -123,6 +124,32 @@ flutter run -t lib/ch23/main_sitecheck.dart --dart-define-from-file=config/dev.j
 ```
 
 Sign in with any email and the password `inspect`. The same `adb reverse` advice applies.
+
+## Exercise solutions (Appendix E)
+
+The solutions to the starred exercises are tested like the chapters' code. They leave the
+chapters' code as the book prints it.
+
+| Path | Contents |
+|---|---|
+| `lib/solutions/chNN_solutions.dart` | The Dart solutions for chapter NN |
+| `test/solutions/` | Their tests: `flutter test test/solutions` |
+| `lib/solutions/l10n/`, `tool/solutions_l10n/` | Messages for the Chapter 19 solutions, in four languages: `cd tool/solutions_l10n && flutter gen-l10n` |
+| `assets/solutions/` | The logo in four resolutions (Exercise 12.1) |
+| `solutions/ch18/` | Kotlin and Swift for Chapter 18's exercises; copy them into a new Flutter project |
+| `solutions/ch22/` | The permission check that reads `approved_permissions.txt`: `dart run solutions/ch22/check_permissions.dart` |
+| `solutions/ch23/` | Chapter 23's solutions, as patches against SiteCheck |
+| `test_driver/budget_driver.dart` | The performance driver with a frame budget (Exercise 21.3) |
+| `config/staging.json` | The staging settings (Exercise 22.1) |
+
+To try a Chapter 23 solution, apply its patch to a clean working tree, run the tests, and
+restore the files afterwards:
+
+```bash
+git apply solutions/ch23/ex4_rejected_reports.patch
+flutter test test/ch23_sitecheck_test.dart
+git checkout -- lib test
+```
 
 ## Chapters
 

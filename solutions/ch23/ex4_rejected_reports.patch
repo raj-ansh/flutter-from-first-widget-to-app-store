@@ -1,0 +1,417 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 1b71f93..4e07678 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -126,3 +126,29 @@ jobs:
+             integration_test/sitecheck_test.dart
+             integration_test/purchase_test.dart -d emulator-5554
+   # #enddocregion integration
++
++  # Appendix E: the solutions to Chapter 23's exercises change SiteCheck
++  # itself, so they are kept as patches. Each must still apply to the
++  # chapter's code and pass its tests.
++  capstone-patches:
++    name: Chapter 23 exercise patches
++    needs: test
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v7
++      - uses: subosito/flutter-action@v2
++        with:
++          flutter-version: ${{ env.FLUTTER_VERSION }}
++          channel: stable
++          cache: true
++      - run: flutter pub get
++      - name: Apply each patch to a clean tree, analyze and test
++        run: |
++          for patch in solutions/ch23/*.patch; do
++            echo "::group::$patch"
++            git apply "$patch"
++            flutter analyze lib/ch23 test/ch23_sitecheck_test.dart
++            flutter test test/ch23_sitecheck_test.dart
++            git checkout -- .
++            echo "::endgroup::"
++          done
+diff --git a/lib/ch23/data/inspection_repository.dart b/lib/ch23/data/inspection_repository.dart
+index 6536943..7122d8f 100644
+--- a/lib/ch23/data/inspection_repository.dart
++++ b/lib/ch23/data/inspection_repository.dart
+@@ -92,7 +92,9 @@ class InspectionRepository {
+ 
+   // #docregion sync
+   /// Sends waiting reports, oldest first, and returns how many are still
+-  /// waiting. Stops at the first failure: the rest wait for the next try.
++  /// waiting. A report the server refuses (400) is marked rejected and
++  /// leaves the outbox, because sending it again cannot succeed. Any
++  /// other failure stops the run: the rest wait for the next try.
+   /// Two callers at the same time share one run, so no report is sent
+   /// twice by this device.
+   Future<int> sync() => _syncing ??= _sendOutbox().whenComplete(() {
+@@ -106,6 +108,13 @@ class InspectionRepository {
+       if (inspection != null) {
+         try {
+           await _api.submit(inspection);
++        } on HttpStatusException catch (e) {
++          if (e.statusCode != 400) break;
++          final refused = inspection.copyWith(
++            status: InspectionStatus.rejected,
++          );
++          await _write(_replace(refused), _data.outbox.difference({id}));
++          continue;
+         } on ApiException {
+           break;
+         }
+diff --git a/lib/ch23/domain/inspection.dart b/lib/ch23/domain/inspection.dart
+index 5352dcc..b30a825 100644
+--- a/lib/ch23/domain/inspection.dart
++++ b/lib/ch23/domain/inspection.dart
+@@ -54,8 +54,9 @@ final class ChecklistItem extends Equatable {
+ 
+ // #docregion inspection
+ /// Where an inspection is in its life. [waiting] means submitted on the
+-/// device but not yet received by the server.
+-enum InspectionStatus { assigned, inProgress, waiting, submitted }
++/// device but not yet received by the server; [rejected], that the
++/// server refused the report and the inspector must correct it.
++enum InspectionStatus { assigned, inProgress, waiting, submitted, rejected }
+ 
+ /// A visit to one site, with its checklist.
+ final class Inspection extends Equatable {
+@@ -79,9 +80,11 @@ final class Inspection extends Equatable {
+   int get failedCount => items.where((i) => i.result == ItemResult.fail).length;
+ 
+   /// Submitted inspections are read-only, on the device and the server.
++  /// A rejected one can be corrected and submitted again.
+   bool get editable =>
+       status == InspectionStatus.assigned ||
+-      status == InspectionStatus.inProgress;
++      status == InspectionStatus.inProgress ||
++      status == InspectionStatus.rejected;
+ 
+   /// Returns a copy with one item answered. The first answer moves an
+   /// assigned inspection to in progress.
+diff --git a/lib/ch23/l10n/sitecheck_ar.arb b/lib/ch23/l10n/sitecheck_ar.arb
+index c9c74b5..2224b6f 100644
+--- a/lib/ch23/l10n/sitecheck_ar.arb
++++ b/lib/ch23/l10n/sitecheck_ar.arb
+@@ -15,7 +15,7 @@
+   "sendNow": "أرسل الآن",
+   "due": "موعده {date}",
+   "progress": "تمت الإجابة عن {answered} من {total}",
+-  "status": "{status, select, assigned{لم يبدأ} inProgress{قيد التنفيذ} waiting{بانتظار الإرسال} submitted{أُرسل} other{غير معروف}}",
++  "status": "{status, select, assigned{لم يبدأ} inProgress{قيد التنفيذ} waiting{بانتظار الإرسال} submitted{أُرسل} rejected{مرفوض} other{غير معروف}}",
+   "pass": "مطابق",
+   "fail": "غير مطابق",
+   "notApplicable": "لا ينطبق",
+@@ -25,6 +25,7 @@
+   "unanswered": "{count, plural, =1{سؤال واحد بلا إجابة} =2{سؤالان بلا إجابة} few{{count} أسئلة بلا إجابة} many{{count} سؤالًا بلا إجابة} other{{count} سؤال بلا إجابة}}",
+   "missingNote": "صِف المشكلة: {question}",
+   "sent": "أُرسل التقرير.",
++  "refused": "رفض الخادم هذا التقرير. راجع الإجابات وأرسله مرة أخرى.",
+   "queued": "حُفظ. سيُرسل عند توفر الاتصال.",
+   "signOutTitle": "تسجيل الخروج؟",
+   "signOutWarning": "{count, plural, =1{لم يُرسل تقرير واحد وسيُحذف من هذا الجهاز.} =2{لم يُرسل تقريران وسيُحذفان من هذا الجهاز.} few{لم تُرسل {count} تقارير وستُحذف من هذا الجهاز.} many{لم يُرسل {count} تقريرًا وستُحذف من هذا الجهاز.} other{لم يُرسل {count} تقرير وستُحذف من هذا الجهاز.}}",
+diff --git a/lib/ch23/l10n/sitecheck_en.arb b/lib/ch23/l10n/sitecheck_en.arb
+index 16650b6..600030b 100644
+--- a/lib/ch23/l10n/sitecheck_en.arb
++++ b/lib/ch23/l10n/sitecheck_en.arb
+@@ -25,7 +25,7 @@
+   "@progress": {
+     "placeholders": {"answered": {"type": "int"}, "total": {"type": "int"}}
+   },
+-  "status": "{status, select, assigned{Not started} inProgress{In progress} waiting{Waiting to send} submitted{Submitted} other{Unknown}}",
++  "status": "{status, select, assigned{Not started} inProgress{In progress} waiting{Waiting to send} submitted{Submitted} rejected{Refused} other{Unknown}}",
+   "@status": {
+     "description": "The name of an InspectionStatus value.",
+     "placeholders": {"status": {"type": "String"}}
+@@ -49,6 +49,7 @@
+   },
+   "sent": "Report sent.",
+   "queued": "Saved. It will be sent when you are online.",
++  "refused": "The server refused this report. Check the answers and submit it again.",
+   "signOutTitle": "Sign out?",
+   "signOutWarning": "{count, plural, =1{1 report has not been sent and will be deleted from this device.} other{{count} reports have not been sent and will be deleted from this device.}}",
+   "@signOutWarning": {
+diff --git a/lib/ch23/l10n/sitecheck_es.arb b/lib/ch23/l10n/sitecheck_es.arb
+index 1459290..e279ad6 100644
+--- a/lib/ch23/l10n/sitecheck_es.arb
++++ b/lib/ch23/l10n/sitecheck_es.arb
+@@ -15,7 +15,7 @@
+   "sendNow": "Enviar ahora",
+   "due": "Vence el {date}",
+   "progress": "{answered} de {total} respondidas",
+-  "status": "{status, select, assigned{Sin empezar} inProgress{En curso} waiting{Pendiente de envío} submitted{Enviada} other{Desconocido}}",
++  "status": "{status, select, assigned{Sin empezar} inProgress{En curso} waiting{Pendiente de envío} submitted{Enviada} rejected{Rechazada} other{Desconocido}}",
+   "pass": "Cumple",
+   "fail": "No cumple",
+   "notApplicable": "N/A",
+@@ -25,6 +25,7 @@
+   "unanswered": "{count, plural, =1{1 pregunta sin respuesta} other{{count} preguntas sin respuesta}}",
+   "missingNote": "Describe el problema: {question}",
+   "sent": "Informe enviado.",
++  "refused": "El servidor rechazó este informe. Revisa las respuestas y envíalo de nuevo.",
+   "queued": "Guardado. Se enviará cuando tengas conexión.",
+   "signOutTitle": "¿Cerrar sesión?",
+   "signOutWarning": "{count, plural, =1{1 informe no se ha enviado y se borrará de este dispositivo.} other{{count} informes no se han enviado y se borrarán de este dispositivo.}}",
+diff --git a/lib/ch23/l10n/sitecheck_localizations.dart b/lib/ch23/l10n/sitecheck_localizations.dart
+index 6b496e6..3d7fbc6 100644
+--- a/lib/ch23/l10n/sitecheck_localizations.dart
++++ b/lib/ch23/l10n/sitecheck_localizations.dart
+@@ -196,7 +196,7 @@ abstract class SiteCheckLocalizations {
+   /// The name of an InspectionStatus value.
+   ///
+   /// In en, this message translates to:
+-  /// **'{status, select, assigned{Not started} inProgress{In progress} waiting{Waiting to send} submitted{Submitted} other{Unknown}}'**
++  /// **'{status, select, assigned{Not started} inProgress{In progress} waiting{Waiting to send} submitted{Submitted} rejected{Refused} other{Unknown}}'**
+   String status(String status);
+ 
+   /// No description provided for @pass.
+@@ -259,6 +259,12 @@ abstract class SiteCheckLocalizations {
+   /// **'Saved. It will be sent when you are online.'**
+   String get queued;
+ 
++  /// No description provided for @refused.
++  ///
++  /// In en, this message translates to:
++  /// **'The server refused this report. Check the answers and submit it again.'**
++  String get refused;
++
+   /// No description provided for @signOutTitle.
+   ///
+   /// In en, this message translates to:
+diff --git a/lib/ch23/l10n/sitecheck_localizations_ar.dart b/lib/ch23/l10n/sitecheck_localizations_ar.dart
+index fa8740b..a0aa106 100644
+--- a/lib/ch23/l10n/sitecheck_localizations_ar.dart
++++ b/lib/ch23/l10n/sitecheck_localizations_ar.dart
+@@ -80,6 +80,7 @@ class SiteCheckLocalizationsAr extends SiteCheckLocalizations {
+       'inProgress': 'قيد التنفيذ',
+       'waiting': 'بانتظار الإرسال',
+       'submitted': 'أُرسل',
++      'rejected': 'مرفوض',
+       'other': 'غير معروف',
+     });
+     return '$_temp0';
+@@ -128,6 +129,10 @@ class SiteCheckLocalizationsAr extends SiteCheckLocalizations {
+   @override
+   String get queued => 'حُفظ. سيُرسل عند توفر الاتصال.';
+ 
++  @override
++  String get refused =>
++      'رفض الخادم هذا التقرير. راجع الإجابات وأرسله مرة أخرى.';
++
+   @override
+   String get signOutTitle => 'تسجيل الخروج؟';
+ 
+diff --git a/lib/ch23/l10n/sitecheck_localizations_en.dart b/lib/ch23/l10n/sitecheck_localizations_en.dart
+index 7c913e5..b5b232c 100644
+--- a/lib/ch23/l10n/sitecheck_localizations_en.dart
++++ b/lib/ch23/l10n/sitecheck_localizations_en.dart
+@@ -76,6 +76,7 @@ class SiteCheckLocalizationsEn extends SiteCheckLocalizations {
+       'inProgress': 'In progress',
+       'waiting': 'Waiting to send',
+       'submitted': 'Submitted',
++      'rejected': 'Refused',
+       'other': 'Unknown',
+     });
+     return '$_temp0';
+@@ -121,6 +122,10 @@ class SiteCheckLocalizationsEn extends SiteCheckLocalizations {
+   @override
+   String get queued => 'Saved. It will be sent when you are online.';
+ 
++  @override
++  String get refused =>
++      'The server refused this report. Check the answers and submit it again.';
++
+   @override
+   String get signOutTitle => 'Sign out?';
+ 
+diff --git a/lib/ch23/l10n/sitecheck_localizations_es.dart b/lib/ch23/l10n/sitecheck_localizations_es.dart
+index b79ac3c..bc71148 100644
+--- a/lib/ch23/l10n/sitecheck_localizations_es.dart
++++ b/lib/ch23/l10n/sitecheck_localizations_es.dart
+@@ -77,6 +77,7 @@ class SiteCheckLocalizationsEs extends SiteCheckLocalizations {
+       'inProgress': 'En curso',
+       'waiting': 'Pendiente de envío',
+       'submitted': 'Enviada',
++      'rejected': 'Rechazada',
+       'other': 'Desconocido',
+     });
+     return '$_temp0';
+@@ -122,6 +123,10 @@ class SiteCheckLocalizationsEs extends SiteCheckLocalizations {
+   @override
+   String get queued => 'Guardado. Se enviará cuando tengas conexión.';
+ 
++  @override
++  String get refused =>
++      'El servidor rechazó este informe. Revisa las respuestas y envíalo de nuevo.';
++
+   @override
+   String get signOutTitle => '¿Cerrar sesión?';
+ 
+diff --git a/lib/ch23/ui/checklist_screen.dart b/lib/ch23/ui/checklist_screen.dart
+index 531cecd..8753f5c 100644
+--- a/lib/ch23/ui/checklist_screen.dart
++++ b/lib/ch23/ui/checklist_screen.dart
+@@ -101,8 +101,10 @@ class _ChecklistView extends StatelessWidget {
+         problems.map((problem) => describeProblem(problem, t)).join('\n'),
+       Sent() => t.sent,
+       Queued() => t.queued,
++      Refused() => t.refused,
+     };
+-    if (outcome is! Incomplete) navigator.pop();
++    // Stay on a refused report, so the inspector can correct it.
++    if (outcome case Sent() || Queued()) navigator.pop();
+     messenger
+       ..hideCurrentSnackBar()
+       ..showSnackBar(SnackBar(content: Text(message)));
+diff --git a/lib/ch23/ui/checklist_view_model.dart b/lib/ch23/ui/checklist_view_model.dart
+index 672d3ed..8fd2f03 100644
+--- a/lib/ch23/ui/checklist_view_model.dart
++++ b/lib/ch23/ui/checklist_view_model.dart
+@@ -24,6 +24,11 @@ final class Sent extends SubmitOutcome {
+ final class Queued extends SubmitOutcome {
+   const Queued();
+ }
++
++/// The server refused the report; the inspector must correct it.
++final class Refused extends SubmitOutcome {
++  const Refused();
++}
+ // #enddocregion outcome
+ 
+ // #docregion view-model
+@@ -74,9 +79,11 @@ class ChecklistViewModel extends ChangeNotifier {
+       submitting = false;
+       notifyListeners();
+     }
+-    return stored.status == InspectionStatus.submitted
+-        ? const Sent()
+-        : const Queued();
++    return switch (stored.status) {
++      InspectionStatus.submitted => const Sent(),
++      InspectionStatus.rejected => const Refused(),
++      _ => const Queued(),
++    };
+   }
+ 
+   void _setSaveFailed(bool value) {
+diff --git a/lib/ch23/ui/inspections_screen.dart b/lib/ch23/ui/inspections_screen.dart
+index 12be3e5..ed655b0 100644
+--- a/lib/ch23/ui/inspections_screen.dart
++++ b/lib/ch23/ui/inspections_screen.dart
+@@ -201,6 +201,10 @@ class _StatusChip extends StatelessWidget {
+         scheme.secondaryContainer,
+         scheme.onSecondaryContainer,
+       ),
++      InspectionStatus.rejected => (
++        scheme.errorContainer,
++        scheme.onErrorContainer,
++      ),
+     };
+     return DecoratedBox(
+       decoration: BoxDecoration(
+diff --git a/test/ch23_sitecheck_test.dart b/test/ch23_sitecheck_test.dart
+index b3d48ea..a4dc42d 100644
+--- a/test/ch23_sitecheck_test.dart
++++ b/test/ch23_sitecheck_test.dart
+@@ -14,6 +14,7 @@ import 'package:fcr_code/ch23/data/sample_data.dart';
+ import 'package:fcr_code/ch23/data/sitecheck_api.dart';
+ import 'package:fcr_code/ch23/domain/inspection.dart';
+ import 'package:fcr_code/ch23/sitecheck_app.dart';
++import 'package:fcr_code/ch23/ui/checklist_screen.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+ import 'package:flutter_test/flutter_test.dart';
+@@ -48,6 +49,31 @@ class MemoryJsonStore extends JsonFileStore {
+   Future<void> delete() async => saved = null;
+ }
+ 
++/// A server that refuses the report for one inspection with 400, as
++/// for a report in the wrong shape, and accepts the others.
++class RefusingApi extends FakeSiteCheckApi {
++  RefusingApi(this.refusedId);
++
++  final String refusedId;
++
++  @override
++  Future<void> submit(Inspection inspection) async {
++    // Only a server that can be reached can refuse.
++    if (online && inspection.id == refusedId) {
++      throw const HttpStatusException(400);
++    }
++    return super.submit(inspection);
++  }
++}
++
++/// [inspection] with every item passed, ready to submit.
++Inspection finished(Inspection inspection) {
++  for (final item in inspection.items) {
++    inspection = inspection.answer(item.id, result: ItemResult.pass);
++  }
++  return inspection;
++}
++
+ void main() {
+   group('Inspection', () {
+     // #docregion domain-test
+@@ -428,8 +454,60 @@ void main() {
+       final context = tester.element(find.text('Riverside Warehouse'));
+       expect(Directionality.of(context), TextDirection.rtl);
+     });
++
++    testWidgets('a refused report stays open and shows on the list', (
++      tester,
++    ) async {
++      api = RefusingApi('INS-1042');
++      await tester.pumpWidget(app(signedIn: true));
++      await tester.pumpAndSettle();
++      await tester.tap(find.text('Riverside Warehouse'));
++      await tester.pumpAndSettle();
++      for (final item in sampleInspections().first.items) {
++        await answer(tester, item.id, 'Pass');
++      }
++
++      await tester.tap(find.text('Submit'));
++      await tester.pumpAndSettle();
++      expect(
++        find.text(
++          'The server refused this report. '
++          'Check the answers and submit it again.',
++        ),
++        findsOneWidget,
++      );
++      expect(find.byType(ChecklistScreen), findsOneWidget); // still open
++
++      await tester.pageBack();
++      await tester.pumpAndSettle();
++      expect(find.text('Refused'), findsOneWidget);
++      expect(find.textContaining('waiting to be sent'), findsNothing);
++    });
+   });
+ 
++  test(
++    'a refused report is rejected, and the next one still goes out',
++    () async {
++      final api = RefusingApi('INS-1042');
++      final repository = InspectionRepository(
++        api,
++        InspectionStore(MemoryJsonStore()),
++      );
++      await repository.load();
++      final [first, second, ...] = sampleInspections();
++      api.online = false; // both reports wait in the outbox, oldest first
++      await repository.submit(finished(first));
++      await repository.submit(finished(second));
++      expect(repository.waitingCount, 2);
++
++      api.online = true;
++      expect(await repository.sync(), 0);
++      expect(repository.find('INS-1042')!.status, InspectionStatus.rejected);
++      expect(repository.find('INS-1043')!.status, InspectionStatus.submitted);
++      expect([for (final report in api.received) report.id], ['INS-1043']);
++    },
++  );
++
+   test('every SiteCheck language has every message', () {
+     Set<String> messages(String code) {
+       final arb = File('lib/ch23/l10n/sitecheck_$code.arb');
