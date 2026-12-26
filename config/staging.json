@@ -1,0 +1,5 @@
+{
+  "APP_ENV": "staging",
+  "API_URL": "https://staging-api.example.com",
+  "DEBUG_TOOLS": true
+}

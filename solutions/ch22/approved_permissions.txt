@@ -1,0 +1,13 @@
+# The Android permissions this app may ask for. A pull request that adds
+# one must change this file, so reviewers see it. One per line; text
+# after # is a comment.
+android.permission.INTERNET # Chapter 16
+android.permission.CAMERA # Chapter 18, the camera plugin
+
+# The camera plugin, only up to Android 9 (maxSdkVersion 28).
+android.permission.READ_EXTERNAL_STORAGE
+android.permission.WRITE_EXTERNAL_STORAGE
+
+# video_player's media library (androidx.media3).
+android.permission.ACCESS_NETWORK_STATE
+android.permission.WAKE_LOCK
