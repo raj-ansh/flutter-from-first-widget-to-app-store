@@ -23,6 +23,26 @@ class HttpCatalogRepository implements CatalogRepository {
 
   Future<Product> fetchProduct(String id) async =>
       _product(await _client.getJson('/products/$id'));
+  // #enddocregion catalog
+
+  // #docregion fetch-page
+  /// One page of the catalog, and the number of the next page, or null
+  /// on the last page. Pages are numbered from 1.
+  Future<CatalogPage> fetchPage(int page, {int perPage = 20}) async {
+    final json = await _client.getJson(
+      '/products',
+      query: {'page': '$page', 'per_page': '$perPage'},
+    );
+    return switch (json) {
+      {'items': final List<Object?> items, 'next_page': final int? next} => (
+        items: [for (final item in items) _product(item)],
+        nextPage: next,
+      ),
+      _ => throw const BadResponseException('Expected a page'),
+    };
+  }
+  // #enddocregion fetch-page
+  // #docregion catalog
 
   static List<Product> _products(Object? json) {
     if (json is! List) throw const BadResponseException('Expected a list');
@@ -41,6 +61,10 @@ class HttpCatalogRepository implements CatalogRepository {
   }
 }
 // #enddocregion catalog
+
+// #docregion catalog-page
+typedef CatalogPage = ({List<Product> items, int? nextPage});
+// #enddocregion catalog-page
 
 // #docregion orders
 /// Chapter 15's service over HTTP. The repository, view models and

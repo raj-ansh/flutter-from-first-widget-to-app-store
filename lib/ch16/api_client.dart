@@ -91,6 +91,27 @@ class ApiClient {
     HttpStatusException(:final isRetryable) => isRetryable,
     _ => false,
   };
+  // #enddocregion client
+
+  // #docregion delete
+  /// DELETE is idempotent: deleting twice leaves the server in the same
+  /// state as deleting once. So, like GET, it is retried.
+  Future<void> deleteJson(String path) => _guardTimeout(() async {
+    try {
+      await retry(
+        () => _send(() => _http.delete(_uri(path), headers: _headers)),
+        attemptTimeout: timeout,
+        initialDelay: retryDelay,
+        retryIf: _isTransient,
+      );
+    } on HttpStatusException catch (e) {
+      // If an earlier attempt deleted it but its answer was lost, the
+      // retry finds nothing. Either way the resource is gone.
+      if (e.statusCode != 404) rethrow;
+    }
+  });
+  // #enddocregion delete
+  // #docregion client
 }
 // #enddocregion client
 

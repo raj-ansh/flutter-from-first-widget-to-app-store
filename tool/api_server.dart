@@ -5,6 +5,8 @@
 ///
 /// Routes:
 ///   GET   /products            all products (?q=text to search)
+///   GET   /products?page=1&per_page=20
+///                              {"items": [...], "next_page": 2 or null}
 ///   GET   /products/{id}       one product, or 404
 ///   GET   /orders              all orders
 ///   PATCH /orders/{id}         {"status": "shipped"}, then 204
@@ -95,6 +97,11 @@ class ApiServer {
         final found = sampleProducts.where(
           (p) => p.name.toLowerCase().contains(q),
         );
+        // #enddocregion server
+        if (request.uri.queryParameters.containsKey('page')) {
+          return _sendPage(request, found.toList());
+        }
+        // #docregion server
         return _send(request, 200, [for (final p in found) _json(p)]);
       case ('GET', ['products', final id]):
         final match = sampleProducts.where((p) => p.id == id);
@@ -192,6 +199,26 @@ class ApiServer {
       ..set('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS')
       ..set('Access-Control-Allow-Headers', 'Accept, Content-Type');
   }
+
+  // #docregion server-page
+  /// Appendix E, Exercise 16.5: one page of [products].
+  static Future<void> _sendPage(HttpRequest request, List<Product> all) {
+    final query = request.uri.queryParameters;
+    final page = int.tryParse(query['page']!);
+    final perPage = int.tryParse(query['per_page'] ?? '20');
+    if (page == null || page < 1 || perPage == null || perPage < 1) {
+      return _send(request, 400, {'error': 'Bad page or per_page'});
+    }
+    final size = perPage.clamp(1, 100); // never more than 100 at once
+    final start = (page - 1) * size;
+    final items = all.skip(start).take(size);
+    final hasMore = start + size < all.length;
+    return _send(request, 200, {
+      'items': [for (final p in items) _json(p)],
+      'next_page': hasMore ? page + 1 : null,
+    });
+  }
+  // #enddocregion server-page
 
   static Future<Object?> _body(HttpRequest request) async {
     final text = await utf8.decoder.bind(request).join();
