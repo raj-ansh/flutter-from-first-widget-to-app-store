@@ -50,6 +50,7 @@ class _ColoredExpandableOrderCardState
                     ? scheme.onSecondaryContainer
                     : scheme.onSurface,
               ),
+              // The child: the Padding and Column of Chapter 13, unchanged.
               // #enddocregion colored-card
               child: Padding(
                 padding: const EdgeInsets.all(16),
