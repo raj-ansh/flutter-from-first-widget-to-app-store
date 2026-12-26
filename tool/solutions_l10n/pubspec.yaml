@@ -1,0 +1,14 @@
+# Appendix E: the messages of the Chapter 19 solutions, generated apart
+# from the app's own messages, which Chapter 19 shows:
+#   cd tool/solutions_l10n && flutter gen-l10n
+name: solutions_l10n
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+flutter:
+  generate: true

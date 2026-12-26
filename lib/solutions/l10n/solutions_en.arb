@@ -1,0 +1,29 @@
+{
+  "@@locale": "en",
+  "removeAll": "Remove all",
+  "@removeAll": {
+    "description": "Button in the cart's app bar that empties the cart."
+  },
+  "removeAllTitle": "Remove everything?",
+  "@removeAllTitle": {
+    "description": "Title of the dialog that confirms emptying the cart."
+  },
+  "removeAllMessage": "{count, plural, =1{The item will be removed from your cart.} other{All {count} items will be removed from your cart.}}",
+  "@removeAllMessage": {
+    "description": "Body of the confirmation dialog. count is at least 1.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "remove": "Remove",
+  "@remove": {
+    "description": "The dialog's button that empties the cart."
+  },
+  "itemsRemoved": "{count, plural, one{{count} item removed} other{{count} items removed}}",
+  "@itemsRemoved": {
+    "description": "Snack bar after emptying the cart.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
+}

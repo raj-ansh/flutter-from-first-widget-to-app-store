@@ -1,0 +1,7 @@
+# #docregion config
+arb-dir: ../../lib/solutions/l10n
+template-arb-file: solutions_en.arb
+output-localization-file: solutions_localizations.dart
+output-class: SolutionsLocalizations
+nullable-getter: false
+# #enddocregion config

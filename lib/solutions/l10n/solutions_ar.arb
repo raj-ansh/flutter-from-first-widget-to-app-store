@@ -1,0 +1,8 @@
+{
+  "@@locale": "ar",
+  "removeAll": "إزالة الكل",
+  "removeAllTitle": "هل تريد إزالة كل شيء؟",
+  "removeAllMessage": "{count, plural, =1{ستتم إزالة المنتج من سلتك.} =2{ستتم إزالة المنتجين من سلتك.} few{ستتم إزالة {count} منتجات من سلتك.} many{ستتم إزالة {count} منتجًا من سلتك.} other{ستتم إزالة {count} منتج من سلتك.}}",
+  "remove": "إزالة",
+  "itemsRemoved": "{count, plural, zero{لم تتم إزالة أي منتج} one{تمت إزالة منتج واحد} two{تمت إزالة منتجين} few{تمت إزالة {count} منتجات} many{تمت إزالة {count} منتجًا} other{تمت إزالة {count} منتج}}"
+}

@@ -1,0 +1,8 @@
+{
+  "@@locale": "fr",
+  "removeAll": "Tout retirer",
+  "removeAllTitle": "Tout retirer ?",
+  "removeAllMessage": "{count, plural, one{L’article sera retiré du panier.} other{Les {count} articles seront retirés du panier.}}",
+  "remove": "Retirer",
+  "itemsRemoved": "{count, plural, one{{count} article retiré} other{{count} articles retirés}}"
+}

@@ -1,0 +1,8 @@
+{
+  "@@locale": "es",
+  "removeAll": "Quitar todo",
+  "removeAllTitle": "¿Quitar todo?",
+  "removeAllMessage": "{count, plural, =1{El artículo se quitará del carrito.} other{Los {count} artículos se quitarán del carrito.}}",
+  "remove": "Quitar",
+  "itemsRemoved": "{count, plural, one{{count} artículo quitado} other{{count} artículos quitados}}"
+}
