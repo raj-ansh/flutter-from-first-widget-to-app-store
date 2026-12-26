@@ -47,6 +47,8 @@ The app opens an **example browser** that lists the runnable examples by chapter
 | `assets/icon/` | The app icon; `dart run flutter_launcher_icons` generates the platform icons from it |
 | `.github/` | The GitHub Actions workflow and Dependabot settings (Chapter 22) |
 | `tool/api_server.dart` | The local shop server used in Chapter 16 |
+| `tool/sitecheck_server.dart` | The SiteCheck server used in Chapter 23 (password `inspect`) |
+| `tool/sitecheck_l10n/` | Settings for generating SiteCheck's messages: `cd tool/sitecheck_l10n && flutter gen-l10n` |
 | `tool/screenshots/` | Golden tests that produce the book's screenshots |
 | `protos/` | The gRPC service description from Chapter 16 (not compiled) |
 | `pigeons/` | Pigeon input for Chapter 18: `dart run pigeon --input pigeons/device_api.dart` |
@@ -110,6 +112,18 @@ dart run tool/api_server.dart          # http://localhost:8080
 - On a physical iPhone, pass your computer's address on the local network, for example
   `--dart-define=API_URL=http://192.168.1.20:8080`.
 
+## SiteCheck (Chapter 23)
+
+The capstone app lives in `lib/ch23`. It also runs from the example browser with a fake
+server and a switch that turns the network off. To run it against real HTTP:
+
+```bash
+dart run tool/sitecheck_server.dart    # http://localhost:8080
+flutter run -t lib/ch23/main_sitecheck.dart --dart-define-from-file=config/dev.json
+```
+
+Sign in with any email and the password `inspect`. The same `adb reverse` advice applies.
+
 ## Chapters
 
 | # | Chapter |
@@ -136,7 +150,7 @@ dart run tool/api_server.dart          # http://localhost:8080
 | 20 | Testing Flutter Apps |
 | 21 | Debugging and Performance |
 | 22 | Building, Releasing and Maintaining Apps |
-| 23 | Capstone: SiteCheck, a Field Inspection App *(coming soon)* |
+| 23 | Capstone: SiteCheck, a Field Inspection App |
 
 ## Reporting a problem
 

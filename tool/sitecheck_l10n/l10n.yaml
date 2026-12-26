@@ -1,0 +1,7 @@
+# #docregion config
+arb-dir: ../../lib/ch23/l10n
+template-arb-file: sitecheck_en.arb
+output-localization-file: sitecheck_localizations.dart
+output-class: SiteCheckLocalizations
+nullable-getter: false
+# #enddocregion config

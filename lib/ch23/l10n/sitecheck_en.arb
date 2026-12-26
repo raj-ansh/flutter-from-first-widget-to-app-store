@@ -1,0 +1,63 @@
+{
+  "@@locale": "en",
+  "appTitle": "SiteCheck",
+  "signInTitle": "Sign in to SiteCheck",
+  "email": "Email",
+  "password": "Password",
+  "signIn": "Sign in",
+  "emailInvalid": "Enter a valid email address",
+  "passwordEmpty": "Enter your password",
+  "wrongPassword": "The email or password is wrong.",
+  "inspectionsTitle": "Inspections",
+  "signOut": "Sign out",
+  "offline": "Offline. Showing what is saved on this device.",
+  "waiting": "{count, plural, =1{1 report waiting to be sent} other{{count} reports waiting to be sent}}",
+  "@waiting": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "sendNow": "Send now",
+  "due": "Due {date}",
+  "@due": {
+    "description": "When the inspection must be done, for example 'Due Mon, Jan 11'.",
+    "placeholders": {"date": {"type": "DateTime", "format": "MMMEd"}}
+  },
+  "progress": "{answered} of {total} answered",
+  "@progress": {
+    "placeholders": {"answered": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "status": "{status, select, assigned{Not started} inProgress{In progress} waiting{Waiting to send} submitted{Submitted} other{Unknown}}",
+  "@status": {
+    "description": "The name of an InspectionStatus value.",
+    "placeholders": {"status": {"type": "String"}}
+  },
+  "pass": "Pass",
+  "fail": "Fail",
+  "notApplicable": "N/A",
+  "@notApplicable": {
+    "description": "Short label: the question does not apply to this site."
+  },
+  "note": "What is wrong?",
+  "noteRequired": "Describe the problem",
+  "submit": "Submit",
+  "unanswered": "{count, plural, =1{1 question has no answer} other{{count} questions have no answer}}",
+  "@unanswered": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "missingNote": "Describe the problem: {question}",
+  "@missingNote": {
+    "placeholders": {"question": {"type": "String"}}
+  },
+  "sent": "Report sent.",
+  "queued": "Saved. It will be sent when you are online.",
+  "signOutTitle": "Sign out?",
+  "signOutWarning": "{count, plural, =1{1 report has not been sent and will be deleted from this device.} other{{count} reports have not been sent and will be deleted from this device.}}",
+  "@signOutWarning": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "cancel": "Cancel",
+  "notFound": "This inspection is not on this device.",
+  "loadFailed": "Could not load your inspections.",
+  "offlineError": "No connection. Check your network and try again.",
+  "tryAgain": "Try again",
+  "saveFailed": "Could not save on this device."
+}

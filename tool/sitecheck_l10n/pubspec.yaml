@@ -1,0 +1,15 @@
+# Chapter 23: `flutter gen-l10n` reads only the l10n.yaml next to the
+# pubspec.yaml it runs beside, and the main project's l10n.yaml belongs
+# to Chapter 19. This folder holds the settings for SiteCheck's messages:
+#   cd tool/sitecheck_l10n && flutter gen-l10n
+name: sitecheck_l10n
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+flutter:
+  generate: true

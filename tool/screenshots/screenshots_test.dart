@@ -16,11 +16,18 @@ import 'package:fcr_code/ch11/shop_admin/shop_admin_app.dart';
 import 'package:fcr_code/ch12/sales_chart.dart';
 import 'package:fcr_code/ch13/onboarding.dart';
 import 'package:fcr_code/ch14/provider_shop.dart';
+import 'package:fcr_code/ch17/json_file_store.dart';
+import 'package:fcr_code/ch17/token_store.dart';
 import 'package:fcr_code/ch19/cart_summary_page.dart';
 import 'package:fcr_code/ch19/localized_app.dart';
 import 'package:fcr_code/ch20/checkout_service.dart';
 import 'package:fcr_code/ch20/receipt_card.dart';
 import 'package:fcr_code/ch21/error_reporting.dart';
+import 'package:fcr_code/ch23/data/fake_api.dart';
+import 'package:fcr_code/ch23/data/inspection_store.dart';
+import 'package:fcr_code/ch23/data/sample_data.dart';
+import 'package:fcr_code/ch23/domain/inspection.dart';
+import 'package:fcr_code/ch23/sitecheck_app.dart';
 import 'package:fcr_code/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -388,4 +395,112 @@ void main() {
       matchesGoldenFile('$out/ch21-error-widget.png'),
     );
   });
+
+  testWidgets('ch23 SiteCheck list and checklist', (tester) async {
+    WidgetsApp.debugAllowBannerOverride = false;
+    addTearDown(() => WidgetsApp.debugAllowBannerOverride = true);
+    tester.view.physicalSize = const Size(1860, 2250);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+
+    // Left: offline, one report waiting and one inspection started.
+    var done = sampleInspections()[0];
+    for (final item in done.items) {
+      done = done.answer(item.id, result: ItemResult.pass);
+    }
+    final started = sampleInspections()[1]
+        .answer('exits', result: ItemResult.pass)
+        .answer('extinguishers', result: ItemResult.pass);
+    final listFile = _MemoryJsonStore();
+    await InspectionStore(listFile).write((
+      inspections: [
+        done.copyWith(status: InspectionStatus.waiting),
+        started,
+        sampleInspections()[2],
+      ],
+      outbox: {done.id},
+    ));
+    final offline = FakeSiteCheckApi()..online = false;
+
+    // Right: the started inspection, after an early Submit.
+    final checklistFile = _MemoryJsonStore();
+    await InspectionStore(checklistFile)
+        .write((inspections: [started], outbox: <String>{}));
+
+    Widget phone(Key key, FakeSiteCheckApi api, JsonFileStore file) => SizedBox(
+      key: key,
+      width: 360,
+      child: SiteCheckApp(
+        api: api,
+        store: InspectionStore(file),
+        tokens: _MemoryTokenStore(),
+        signedIn: true,
+        locale: const Locale('en'),
+      ),
+    );
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: const ValueKey('pair'),
+        child: ColoredBox(
+          color: Colors.white,
+          child: Row(
+            textDirection: TextDirection.ltr,
+            children: [
+              phone(const ValueKey('list'), offline, listFile),
+              const SizedBox(width: 24),
+              phone(
+                const ValueKey('checklist'),
+                FakeSiteCheckApi(inspections: [started])..online = false,
+                checklistFile,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    Finder right(Finder finder) => find.descendant(
+      of: find.byKey(const ValueKey('checklist')),
+      matching: finder,
+    );
+    await tester.tap(right(find.text('Northgate Primary School')));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      right(
+        find.descendant(
+          of: find.byKey(const ValueKey('alarm')),
+          matching: find.text('Fail'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(right(find.text('Submit')));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byKey(const ValueKey('pair')),
+      matchesGoldenFile('$out/ch23-sitecheck.png'),
+    );
+  });
+}
+
+class _MemoryJsonStore extends JsonFileStore {
+  _MemoryJsonStore() : super('memory.json');
+  Map<String, Object?>? saved;
+
+  @override
+  Future<Map<String, Object?>?> read() async => saved;
+  @override
+  Future<void> write(Map<String, Object?> json) async => saved = json;
+  @override
+  Future<void> delete() async => saved = null;
+}
+
+class _MemoryTokenStore extends TokenStore {
+  @override
+  Future<String?> read() async => 'token';
+  @override
+  Future<void> save(String token) async {}
+  @override
+  Future<void> clear() async {}
 }

@@ -122,5 +122,6 @@ jobs:
           arch: x86_64
           script: >
             flutter test integration_test/checkout_journey_test.dart
-            integration_test/native_code_test.dart -d emulator-5554
+            integration_test/native_code_test.dart
+            integration_test/sitecheck_test.dart -d emulator-5554
   # #enddocregion integration
