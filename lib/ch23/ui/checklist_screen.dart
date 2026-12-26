@@ -176,6 +176,7 @@ class _ChecklistItemCardState extends State<ChecklistItemCard> {
           children: [
             Text(item.question, style: theme.textTheme.titleMedium),
             const SizedBox(height: 12),
+            // #docregion segments
             SegmentedButton<ItemResult>(
               segments: [
                 ButtonSegment(
@@ -226,6 +227,7 @@ class _ChecklistItemCardState extends State<ChecklistItemCard> {
                 onChanged: widget.onNote,
               ),
             ],
+            // #enddocregion segments
           ],
         ),
       ),
