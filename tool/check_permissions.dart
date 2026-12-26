@@ -1,7 +1,6 @@
 // Checks the permissions in a merged Android manifest against a list of
 // approved ones (Chapter 22). After a release build:
-//   dart run tool/check_permissions.dart \
-//     build/app/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml
+//   dart run tool/check_permissions.dart [manifest]
 import 'dart:io';
 
 import 'package:xml/xml.dart';
@@ -41,12 +40,14 @@ Set<String> unexpected(Set<String> found, {String? package}) => {
 };
 // #enddocregion check
 
+/// Where Android Gradle Plugin 9 writes the merged release manifest.
+const releaseManifest =
+    'build/app/intermediates/merged_manifest/release/'
+    'processReleaseMainManifest/AndroidManifest.xml';
+
 void main(List<String> args) {
-  if (args.length != 1) {
-    stderr.writeln('Usage: dart run tool/check_permissions.dart <manifest>');
-    exit(64);
-  }
-  final xml = File(args.single).readAsStringSync();
+  final xml = File(args.isEmpty ? releaseManifest : args.single)
+      .readAsStringSync();
   final package = XmlDocument.parse(xml).rootElement.getAttribute('package');
   final found = permissionsIn(xml);
   for (final permission in found.toList()..sort()) {
