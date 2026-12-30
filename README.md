@@ -17,6 +17,15 @@ The project is called `fcr_code`. Each chapter's code lives in its own folder.
 
 Check your setup with `flutter doctor` (Chapter 1).
 
+### Flutter 3.50
+
+Flutter 3.50 was released after this code was verified. The Android build already uses the
+versions Flutter 3.50 requires (Android Gradle Plugin 9.1.1, Gradle 9.3.1, Kotlin Gradle Plugin
+2.4.10). Flutter 3.50 also deprecates the built-in Material and Cupertino libraries in favor of
+the `material_ui` and `cupertino_ui` packages; the code still uses the built-in imports, which
+Flutter 3.50 reports as deprecated but still builds. Section A.8 of the book explains how to
+migrate.
+
 ## Getting started
 
 ```bash
