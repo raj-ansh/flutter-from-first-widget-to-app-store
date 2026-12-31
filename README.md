@@ -12,7 +12,8 @@ The project is called `fcr_code`. Each chapter's code lives in its own folder.
 ## Requirements
 
 - Flutter 3.50 or later (the code is verified with Flutter 3.50.4 and Dart 3.14.4)
-- For Android: Android Studio or the Android SDK command-line tools
+- For Android: Android Studio or the Android SDK command-line tools, and JDK 17 or later
+  (Android Studio includes one; CI builds with JDK 17)
 - For iOS and macOS: a Mac with Xcode
 
 Check your setup with `flutter doctor` (Chapter 1).
