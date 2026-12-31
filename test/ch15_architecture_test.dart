@@ -11,10 +11,10 @@ import 'package:fcr_code/ch15/domain/order.dart';
 import 'package:fcr_code/ch15/mvvm/orders_view.dart';
 import 'package:fcr_code/ch15/mvvm/orders_view_model.dart';
 import 'package:fcr_code/ch15/riverpod/orders_riverpod.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const sample = [
   Order(id: 1, customer: 'Ada', totalCents: 1000, status: OrderStatus.open),

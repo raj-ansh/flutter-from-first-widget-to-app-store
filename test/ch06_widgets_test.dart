@@ -3,8 +3,8 @@ import 'package:fcr_code/ch06/inherited_config.dart';
 import 'package:fcr_code/ch06/keys_demo.dart';
 import 'package:fcr_code/ch06/product.dart';
 import 'package:fcr_code/ch06/product_card.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('CounterPage increments by step and resets', (tester) async {

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 
 // #docregion reporter
 /// Where crashes go: Firebase Crashlytics, Sentry or your own server.

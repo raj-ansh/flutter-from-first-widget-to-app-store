@@ -1,8 +1,8 @@
 // Appendix E, Exercise 21.4: leak tracking for Chapter 13's onboarding.
 // #docregion onboarding-leak
 import 'package:fcr_code/ch13/onboarding.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('the onboarding disposes its animations', (tester) async {

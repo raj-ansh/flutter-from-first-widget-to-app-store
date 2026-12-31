@@ -1,8 +1,8 @@
 import 'package:fcr_code/ch06/product.dart';
 import 'package:fcr_code/ch14/cart_model.dart';
 import 'package:fcr_code/solutions/ch14_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 final earbuds = sampleProducts[0]; // $49.99

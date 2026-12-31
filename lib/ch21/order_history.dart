@@ -1,7 +1,7 @@
 import 'dart:developer' show Timeline;
 
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One past order in the history screen.
 class PastOrder {

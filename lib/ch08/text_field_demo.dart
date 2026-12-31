@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Text input basics: a controller, decoration, keyboards, a password field
 /// and a multi-line field with a character limit.

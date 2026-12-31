@@ -1,7 +1,7 @@
 import 'package:fcr_code/ch20/checkout_page.dart';
 import 'package:fcr_code/ch21/order_history.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   // After the last test, flutter test fails the file if any tracked

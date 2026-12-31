@@ -3,9 +3,9 @@
 //     --driver=test_driver/perf_driver.dart \
 //     --target=integration_test/scroll_performance_test.dart
 import 'package:fcr_code/ch21/order_history.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 // #docregion perf
 void main() {

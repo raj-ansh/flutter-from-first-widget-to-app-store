@@ -4,8 +4,8 @@ import 'package:fcr_code/ch08/pickers_demo.dart';
 import 'package:fcr_code/ch08/registration_page.dart';
 import 'package:fcr_code/ch08/selection_controls_demo.dart';
 import 'package:fcr_code/ch08/validators.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 TextEditingValue typed(String text) => TextEditingValue(
   text: text,

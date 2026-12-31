@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A store floor plan that can be panned and zoomed, with double-tap zoom.
 class StoreMapViewer extends StatefulWidget {

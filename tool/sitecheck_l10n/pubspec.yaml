@@ -5,11 +5,12 @@
 name: sitecheck_l10n
 publish_to: none
 environment:
-  sdk: ^3.13.0
+  sdk: ^3.14.0
 dependencies:
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  material_ui: ^1.14.0
 flutter:
   generate: true

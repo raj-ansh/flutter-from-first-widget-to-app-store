@@ -1,7 +1,7 @@
 import 'package:fcr_code/solutions/ch01_solutions.dart';
 import 'package:fcr_code/solutions/ch06_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('Chapter 1: the page shows a name and a message', (tester) async {

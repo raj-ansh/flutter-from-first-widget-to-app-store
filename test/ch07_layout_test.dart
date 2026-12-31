@@ -1,8 +1,8 @@
 import 'package:fcr_code/ch06/product.dart';
 import 'package:fcr_code/ch07/custom_layout_demo.dart';
 import 'package:fcr_code/ch07/product_detail_page.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Places [child] at the top-left of a fixed-size area.
 Widget area(Widget child, {double width = 400, double height = 400}) =>

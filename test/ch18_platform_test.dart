@@ -4,9 +4,9 @@ import 'package:fcr_code/ch18/help_center.dart';
 import 'package:fcr_code/ch18/platform_actions.dart';
 import 'package:fcr_code/ch18/support_page.dart';
 import 'package:fcr_code/ch18/support_report.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 final pixel = DeviceInfo(

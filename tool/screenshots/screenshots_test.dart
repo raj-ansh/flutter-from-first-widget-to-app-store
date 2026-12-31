@@ -29,10 +29,10 @@ import 'package:fcr_code/ch23/data/sample_data.dart';
 import 'package:fcr_code/ch23/domain/inspection.dart';
 import 'package:fcr_code/ch23/sitecheck_app.dart';
 import 'package:fcr_code/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const fontsDir = String.fromEnvironment('FONTS_DIR');
 const out = '../../../../assets/screenshots';

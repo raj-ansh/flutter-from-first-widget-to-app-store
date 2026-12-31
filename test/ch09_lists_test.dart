@@ -4,8 +4,8 @@ import 'package:fcr_code/ch09/list_demo.dart';
 import 'package:fcr_code/ch09/shop_shell.dart';
 import 'package:fcr_code/ch09/table_demo.dart';
 import 'package:fcr_code/ch09/tabs_demo.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   // #docregion lazy-test

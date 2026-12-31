@@ -11,20 +11,17 @@ The project is called `fcr_code`. Each chapter's code lives in its own folder.
 
 ## Requirements
 
-- Flutter 3.47 or later (the code is verified with Flutter 3.47.6 and Dart 3.13.5)
+- Flutter 3.50 or later (the code is verified with Flutter 3.50.4 and Dart 3.14.4)
 - For Android: Android Studio or the Android SDK command-line tools
 - For iOS and macOS: a Mac with Xcode
 
 Check your setup with `flutter doctor` (Chapter 1).
 
-### Flutter 3.50
+### Material and Cupertino imports
 
-Flutter 3.50 was released after this code was verified. The Android build already uses the
-versions Flutter 3.50 requires (Android Gradle Plugin 9.1.1, Gradle 9.3.1, Kotlin Gradle Plugin
-2.4.10). Flutter 3.50 also deprecates the built-in Material and Cupertino libraries in favor of
-the `material_ui` and `cupertino_ui` packages; the code still uses the built-in imports, which
-Flutter 3.50 reports as deprecated but still builds. Section A.8 of the book explains how to
-migrate.
+Like new projects in Flutter 3.50, the code imports Material and Cupertino widgets from the
+`material_ui` and `cupertino_ui` packages. Section A.8 of the book shows how to move a project
+created with Flutter 3.47 or earlier, and which Android build tool versions it needs.
 
 ## Getting started
 

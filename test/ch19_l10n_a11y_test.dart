@@ -5,9 +5,9 @@ import 'package:fcr_code/ch14/cart_model.dart';
 import 'package:fcr_code/ch19/cart_summary_page.dart';
 import 'package:fcr_code/ch19/localized_app.dart';
 import 'package:fcr_code/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('messages', () {

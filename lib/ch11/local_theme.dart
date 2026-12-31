@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // #docregion danger
 /// A card whose filled buttons use the error colors, through a local theme.

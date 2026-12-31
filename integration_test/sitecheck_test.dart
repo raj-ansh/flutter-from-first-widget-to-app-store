@@ -10,10 +10,10 @@ import 'package:fcr_code/ch23/data/inspection_store.dart';
 import 'package:fcr_code/ch23/data/sitecheck_api.dart';
 import 'package:fcr_code/ch23/domain/inspection.dart';
 import 'package:fcr_code/ch23/sitecheck_app.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tool/sitecheck_server.dart';
 

@@ -1,6 +1,6 @@
 import 'package:fcr_code/ch02/hot_reload_lab.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('tapping the button increments the counter', (tester) async {

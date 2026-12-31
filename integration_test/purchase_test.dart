@@ -6,9 +6,9 @@ import 'package:fcr_code/ch09/catalog_page.dart' show FakeCatalogRepository;
 import 'package:fcr_code/ch20/checkout_page.dart' show DebugAnalytics;
 import 'package:fcr_code/ch20/checkout_service.dart';
 import 'package:fcr_code/solutions/ch20_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

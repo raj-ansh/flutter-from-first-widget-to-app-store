@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The first day on or after [from] that is not a Sunday.
 DateTime nextDeliveryDay(DateTime from) {

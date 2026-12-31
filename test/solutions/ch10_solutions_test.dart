@@ -1,9 +1,9 @@
 import 'package:fcr_code/ch06/product.dart';
 import 'package:fcr_code/ch10/shop_router/auth.dart';
 import 'package:fcr_code/solutions/ch10_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('Exercise 10.1', () {

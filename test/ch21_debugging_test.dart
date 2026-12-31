@@ -5,11 +5,11 @@ import 'package:fcr_code/ch21/debug_flags.dart';
 import 'package:fcr_code/ch21/error_reporting.dart';
 import 'package:fcr_code/ch21/order_history.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RecordingReporter implements CrashReporter {
   final errors = <Object>[];

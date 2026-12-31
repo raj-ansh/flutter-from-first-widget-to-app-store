@@ -39,10 +39,10 @@ index 1459290..e53bda9 100644
    "pass": "Cumple",
    "fail": "No cumple",
 diff --git a/lib/ch23/l10n/sitecheck_localizations.dart b/lib/ch23/l10n/sitecheck_localizations.dart
-index 6b496e6..16d9520 100644
+index fd5905d..990a614 100644
 --- a/lib/ch23/l10n/sitecheck_localizations.dart
 +++ b/lib/ch23/l10n/sitecheck_localizations.dart
-@@ -193,6 +193,12 @@ abstract class SiteCheckLocalizations {
+@@ -190,6 +190,12 @@ abstract class SiteCheckLocalizations {
    /// **'{answered} of {total} answered'**
    String progress(int answered, int total);
  
@@ -125,7 +125,7 @@ index b79ac3c..5c2a492 100644
    String status(String status) {
      String _temp0 = intl.Intl.selectLogic(status, {
 diff --git a/lib/ch23/ui/inspections_screen.dart b/lib/ch23/ui/inspections_screen.dart
-index 12be3e5..8a44d97 100644
+index 5730bb4..b9f32fb 100644
 --- a/lib/ch23/ui/inspections_screen.dart
 +++ b/lib/ch23/ui/inspections_screen.dart
 @@ -163,9 +163,22 @@ class InspectionCard extends StatelessWidget {
@@ -155,7 +155,7 @@ index 12be3e5..8a44d97 100644
              ],
            ),
 diff --git a/test/ch23_sitecheck_test.dart b/test/ch23_sitecheck_test.dart
-index b3d48ea..079e254 100644
+index 8e18031..2094e56 100644
 --- a/test/ch23_sitecheck_test.dart
 +++ b/test/ch23_sitecheck_test.dart
 @@ -13,6 +13,7 @@ import 'package:fcr_code/ch23/data/inspection_store.dart';
@@ -164,8 +164,8 @@ index b3d48ea..079e254 100644
  import 'package:fcr_code/ch23/domain/inspection.dart';
 +import 'package:fcr_code/ch23/l10n/sitecheck_localizations.dart';
  import 'package:fcr_code/ch23/sitecheck_app.dart';
- import 'package:flutter/material.dart';
  import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+ import 'package:flutter_test/flutter_test.dart';
 @@ -428,6 +429,39 @@ void main() {
        final context = tester.element(find.text('Riverside Warehouse'));
        expect(Directionality.of(context), TextDirection.rtl);

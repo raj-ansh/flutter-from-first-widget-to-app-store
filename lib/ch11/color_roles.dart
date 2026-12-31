@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows the main color roles of the current theme as pairs of a
 /// background color and the color meant for text on it.

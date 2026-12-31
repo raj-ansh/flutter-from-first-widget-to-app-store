@@ -4,8 +4,8 @@ library;
 import 'package:fcr_code/ch09/orders.dart';
 import 'package:fcr_code/ch11/app_theme.dart';
 import 'package:fcr_code/solutions/ch11_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 // #docregion dashboard-golden
 // Exercise 11.5: the large layout, in both themes.

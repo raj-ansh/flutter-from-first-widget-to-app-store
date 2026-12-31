@@ -120,10 +120,10 @@ index 1459290..e279ad6 100644
    "signOutTitle": "¿Cerrar sesión?",
    "signOutWarning": "{count, plural, =1{1 informe no se ha enviado y se borrará de este dispositivo.} other{{count} informes no se han enviado y se borrarán de este dispositivo.}}",
 diff --git a/lib/ch23/l10n/sitecheck_localizations.dart b/lib/ch23/l10n/sitecheck_localizations.dart
-index 6b496e6..3d7fbc6 100644
+index fd5905d..a2c9c96 100644
 --- a/lib/ch23/l10n/sitecheck_localizations.dart
 +++ b/lib/ch23/l10n/sitecheck_localizations.dart
-@@ -196,7 +196,7 @@ abstract class SiteCheckLocalizations {
+@@ -193,7 +193,7 @@ abstract class SiteCheckLocalizations {
    /// The name of an InspectionStatus value.
    ///
    /// In en, this message translates to:
@@ -132,7 +132,7 @@ index 6b496e6..3d7fbc6 100644
    String status(String status);
  
    /// No description provided for @pass.
-@@ -259,6 +259,12 @@ abstract class SiteCheckLocalizations {
+@@ -256,6 +256,12 @@ abstract class SiteCheckLocalizations {
    /// **'Saved. It will be sent when you are online.'**
    String get queued;
  
@@ -215,7 +215,7 @@ index b79ac3c..bc71148 100644
    String get signOutTitle => '¿Cerrar sesión?';
  
 diff --git a/lib/ch23/ui/checklist_screen.dart b/lib/ch23/ui/checklist_screen.dart
-index 531cecd..8753f5c 100644
+index e5189f2..c6459ad 100644
 --- a/lib/ch23/ui/checklist_screen.dart
 +++ b/lib/ch23/ui/checklist_screen.dart
 @@ -101,8 +101,10 @@ class _ChecklistView extends StatelessWidget {
@@ -262,7 +262,7 @@ index 672d3ed..8fd2f03 100644
  
    void _setSaveFailed(bool value) {
 diff --git a/lib/ch23/ui/inspections_screen.dart b/lib/ch23/ui/inspections_screen.dart
-index 12be3e5..ed655b0 100644
+index 5730bb4..2446f30 100644
 --- a/lib/ch23/ui/inspections_screen.dart
 +++ b/lib/ch23/ui/inspections_screen.dart
 @@ -201,6 +201,10 @@ class _StatusChip extends StatelessWidget {
@@ -277,7 +277,7 @@ index 12be3e5..ed655b0 100644
      return DecoratedBox(
        decoration: BoxDecoration(
 diff --git a/test/ch23_sitecheck_test.dart b/test/ch23_sitecheck_test.dart
-index b3d48ea..a4dc42d 100644
+index 8e18031..75e07f6 100644
 --- a/test/ch23_sitecheck_test.dart
 +++ b/test/ch23_sitecheck_test.dart
 @@ -14,6 +14,7 @@ import 'package:fcr_code/ch23/data/sample_data.dart';
@@ -285,9 +285,9 @@ index b3d48ea..a4dc42d 100644
  import 'package:fcr_code/ch23/domain/inspection.dart';
  import 'package:fcr_code/ch23/sitecheck_app.dart';
 +import 'package:fcr_code/ch23/ui/checklist_screen.dart';
- import 'package:flutter/material.dart';
  import 'package:flutter_secure_storage/flutter_secure_storage.dart';
  import 'package:flutter_test/flutter_test.dart';
+ import 'package:http/http.dart' as http;
 @@ -48,6 +49,31 @@ class MemoryJsonStore extends JsonFileStore {
    Future<void> delete() async => saved = null;
  }

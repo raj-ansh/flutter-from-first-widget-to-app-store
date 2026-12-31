@@ -5,8 +5,8 @@ library;
 import 'package:fcr_code/ch11/app_theme.dart';
 import 'package:fcr_code/ch20/checkout_service.dart';
 import 'package:fcr_code/ch20/receipt_card.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   final receipt = Receipt(

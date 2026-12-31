@@ -1,8 +1,8 @@
 import 'package:fcr_code/ch06/product.dart';
 import 'package:fcr_code/solutions/ch07_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('a very long name ellipsizes instead of overflowing', (

@@ -14,10 +14,10 @@ import 'package:fcr_code/ch16/product_detail.dart';
 import 'package:fcr_code/ch16/product_dto.dart';
 import 'package:fcr_code/ch16/product_search.dart';
 import 'package:fcr_code/ch16/user.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stream_channel/stream_channel.dart';
 
 final base = Uri.parse('https://api.example.com/v1');

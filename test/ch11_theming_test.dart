@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fcr_code/ch09/orders.dart';
 import 'package:fcr_code/ch11/adaptive_controls.dart';
 import 'package:fcr_code/ch11/app_theme.dart';
@@ -9,10 +10,9 @@ import 'package:fcr_code/ch11/shop_admin/orders_pane.dart';
 import 'package:fcr_code/ch11/shop_admin/shop_admin_app.dart';
 import 'package:fcr_code/ch11/status_colors.dart';
 import 'package:fcr_code/ch11/window_size.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// WCAG contrast ratio of two opaque colors.
 double contrast(Color a, Color b) {

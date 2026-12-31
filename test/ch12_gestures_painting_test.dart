@@ -8,9 +8,9 @@ import 'package:fcr_code/ch12/store_map_viewer.dart';
 import 'package:fcr_code/ch12/swipe_orders.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Serves one product from memory, and everything else from the real bundle.
 class FakeProductsBundle extends CachingAssetBundle {

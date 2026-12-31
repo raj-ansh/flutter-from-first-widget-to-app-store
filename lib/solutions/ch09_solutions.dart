@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../ch06/product.dart';
 import '../ch09/catalog_page.dart' show ProductTile;

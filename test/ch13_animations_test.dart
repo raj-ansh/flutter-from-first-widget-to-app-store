@@ -4,8 +4,8 @@ import 'package:fcr_code/ch13/hero_catalog.dart';
 import 'package:fcr_code/ch13/implicit_animations.dart';
 import 'package:fcr_code/ch13/onboarding.dart';
 import 'package:fcr_code/ch13/physics_and_painting.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget app(Widget child) => MaterialApp(home: Scaffold(body: child));
 

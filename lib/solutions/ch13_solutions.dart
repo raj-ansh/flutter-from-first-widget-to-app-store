@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../ch09/orders.dart';
 import '../ch12/sales_chart.dart' show DailySales, weekSales;

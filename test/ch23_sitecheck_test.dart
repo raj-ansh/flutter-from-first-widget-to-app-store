@@ -14,11 +14,11 @@ import 'package:fcr_code/ch23/data/sample_data.dart';
 import 'package:fcr_code/ch23/data/sitecheck_api.dart';
 import 'package:fcr_code/ch23/domain/inspection.dart';
 import 'package:fcr_code/ch23/sitecheck_app.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A JsonFileStore in memory: widget tests run in fake time, where real
 /// file operations never finish.

@@ -1,6 +1,6 @@
 import 'package:fcr_code/solutions/ch09_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('200 contacts; a tap shows the name', (tester) async {

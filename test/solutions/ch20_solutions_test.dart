@@ -4,8 +4,8 @@ import 'package:fcr_code/ch18/platform_actions.dart';
 import 'package:fcr_code/ch19/localized_app.dart' show sampleCart;
 import 'package:fcr_code/ch20/checkout_service.dart' show Analytics;
 import 'package:fcr_code/solutions/ch20_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockVerifyingService extends Mock implements VerifyingCheckoutService {}

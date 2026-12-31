@@ -1,6 +1,6 @@
 import 'package:fcr_code/solutions/ch08_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('the counter turns red above 20 characters', (tester) async {

@@ -6,10 +6,10 @@ import 'package:fcr_code/ch16/http_repositories.dart';
 import 'package:fcr_code/ch16/order_feed.dart';
 import 'package:fcr_code/solutions/ch09_solutions.dart' show PagedCatalogPage;
 import 'package:fcr_code/solutions/ch16_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stream_channel/stream_channel.dart';
 
 ApiClient clientFor(MockClient mock) => ApiClient(

@@ -1,9 +1,9 @@
 import 'package:fcr_code/ch18/platform_actions.dart';
 import 'package:fcr_code/solutions/ch18_device_api.g.dart' as pigeon;
 import 'package:fcr_code/solutions/ch18_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Exercise 18.3: a fake of the generated API. No channel names, no
 /// codec: just a subclass that overrides one method.

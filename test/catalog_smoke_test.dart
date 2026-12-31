@@ -2,8 +2,8 @@
 // that no exception is thrown during the first frames.
 import 'package:fcr_code/catalog.dart';
 import 'package:fcr_code/main.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('example browser lists examples', (tester) async {

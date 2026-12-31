@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A box that reports the gestures it recognizes, and can be dragged.
 class GestureLab extends StatefulWidget {

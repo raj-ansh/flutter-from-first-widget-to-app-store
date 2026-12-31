@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A product with an icon instead of a photo, so the example works offline.
 class ShowcaseProduct {

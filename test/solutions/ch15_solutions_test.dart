@@ -6,9 +6,9 @@ import 'package:fcr_code/ch15/data/result.dart';
 import 'package:fcr_code/ch15/domain/order.dart';
 import 'package:fcr_code/ch15/riverpod/orders_riverpod.dart';
 import 'package:fcr_code/solutions/ch15_solutions.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const shipped = Order(
   id: 1,

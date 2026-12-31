@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 // #docregion tabs
 /// An iOS-style app structure: a tab bar with a navigation stack per tab.
